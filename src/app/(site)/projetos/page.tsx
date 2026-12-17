@@ -51,11 +51,11 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
       />
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow">Projetos concluídos</span>
-          <h1>O que já construímos, com quem confiou em nós</h1>
+          <span className="eyebrow">Projetos</span>
+          <h1>Casos de estudo dos nossos projetos</h1>
           <p>
-            Plataformas, lojas, portais e sistemas entregues a pessoas, empresas e instituições
-            parceiras. Cada projeto tem página própria, com o problema, a solução e os resultados.
+            Plataformas, lojas, portais e sistemas que desenvolvemos. Cada caso é publicado com
+            autorização do cliente e tem página própria, com o problema, a solução e os resultados.
           </p>
         </div>
       </section>
@@ -105,9 +105,17 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
               ))}
             </div>
           ) : (
-            <p className="empty-state">
-              Ainda não existem projetos publicados com estes filtros.
-            </p>
+            <div className="empty-state">
+              <p>
+                Os casos de estudo são publicados à medida que os clientes autorizam a divulgação.
+                Enquanto isso, podemos mostrar-lhe referências em conversa.
+              </p>
+              <p>
+                <Link href="/contactos" className="link-arrow">
+                  Falar com a equipa
+                </Link>
+              </p>
+            </div>
           )}
         </div>
       </section>

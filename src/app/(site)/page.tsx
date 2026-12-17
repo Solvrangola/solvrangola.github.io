@@ -138,33 +138,31 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">Projetos concluídos</span>
-              <h2>Entregas reais, de pessoas e empresas parceiras</h2>
-              <p>
-                Plataformas, portais e lojas que já estão a funcionar. Cada projeto tem página
-                própria com o problema, a solução e os resultados.
-              </p>
+      {projects.length ? (
+        <section className="section">
+          <div className="container">
+            <div className="section-head">
+              <div>
+                <span className="eyebrow">Projetos concluídos</span>
+                <h2>Entregas reais, de pessoas e empresas parceiras</h2>
+                <p>
+                  Plataformas, portais e lojas que já estão a funcionar. Cada projeto tem página
+                  própria com o problema, a solução e os resultados.
+                </p>
+              </div>
+              <Link href="/projetos" className="link-arrow">
+                Ver todos os projetos
+              </Link>
             </div>
-            <Link href="/projetos" className="link-arrow">
-              Ver todos os projetos
-            </Link>
-          </div>
 
-          {projects.length ? (
             <div className="app-grid">
               {projects.slice(0, 3).map((project) => (
                 <ProjectCard key={project.id} project={project} />
               ))}
             </div>
-          ) : (
-            <p className="empty-state">Ainda não existem projetos publicados.</p>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : null}
 
       {featured && (
         <section className="section">
