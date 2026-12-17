@@ -6,7 +6,6 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
-  const now = new Date();
 
   const staticRoutes = [
     "",
@@ -27,10 +26,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const [apps, news, projects] = await Promise.all([publicApps(), publicNews(), publicProjects()]);
 
+  // O lastmod das páginas fixas acompanha a alteração de conteúdo mais recente;
+  // usar a data do pedido faz os motores de busca ignorarem o campo.
+  const stamps = [...apps, ...news, ...projects]
+    .map((item) => new Date(item.updatedAt || "").getTime())
+    .filter((value) => Number.isFinite(value));
+  const lastContentChange = new Date(stamps.length ? Math.max(...stamps) : Date.now());
+
   return [
     ...staticRoutes.map((route) => ({
       url: `${base}${route}`,
-      lastModified: now,
+      lastModified: lastContentChange,
       changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
       priority: route === "" ? 1 : 0.7,
     })),
