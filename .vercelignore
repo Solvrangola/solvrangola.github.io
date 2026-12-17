@@ -1,0 +1,12 @@
+# credenciais locais: nunca sobem para a Vercel
+data/config.json
+data/db.json
+public/downloads
+scripts
+.watchdog.log
+*.log
+AGENTS.md
+.env
+.env.*
+.env.local
+!.env.example

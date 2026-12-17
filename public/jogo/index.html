@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05060d" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="index,follow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>A Lei da Vida — viva uma vida, assista a um retrato</title>
+  <meta name="description" content="A Lei da Vida é um jogo narrativo de vidas geradas: nasça em outra classe, escolha, ame, perca e chegue até o fim. Ou transforme as pessoas da sua vida em cometas e assista a um retrato em cometas." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="A Lei da Vida" />
+  <meta property="og:description" content="Viva uma vida inteira — ou transforme as pessoas da sua vida em cometas e assista a um retrato de até 2 minutos." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="A Lei da Vida" />
+  <meta name="twitter:description" content="Um jogo narrativo de vidas geradas, escolhas psicológicas e retratos em cometas." />
+  <meta name="apple-mobile-web-app-title" content="A Lei da Vida" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305060d'/%3E%3Ccircle cx='21' cy='11' r='3.6' fill='%23e7c184'/%3E%3Cpath d='M4 27 L18 15' stroke='%238fd6cb' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='7' cy='24' r='1.2' fill='%23e9a1ad'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <div id="app">
+    <header id="topbar">
+      <button class="brand" data-nav="home" aria-label="Voltar ao início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="3.2" fill="currentColor"/><ellipse cx="16" cy="16" rx="13" ry="6.4" stroke="currentColor" stroke-opacity=".45" transform="rotate(-24 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="6.4" stroke="currentColor" stroke-opacity=".22" transform="rotate(38 16 16)"/></svg>
+        </span>
+        <span class="brand-word">A Lei da Vida</span>
+      </button>
+      <nav class="topnav" aria-label="Navegação principal">
+        <button data-nav="library">Meus arquivos</button>
+        <button data-nav="about">Como funciona</button>
+      </nav>
+    </header>
+
+    <main id="screens">
+
+      <!-- ============ HOME ============ -->
+      <section class="screen is-active" id="screen-home" data-screen="home" aria-labelledby="homeTitle">
+        <div class="home-hero">
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 1000 620" fill="none">
+              <defs>
+                <radialGradient id="heroHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#e7c184" stop-opacity=".2"/>
+                  <stop offset=".55" stop-color="#b9a2ef" stop-opacity=".07"/>
+                  <stop offset="1" stop-color="#05060d" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="heroLine" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#8fd6cb" stop-opacity="0"/>
+                  <stop offset=".3" stop-color="#8fd6cb" stop-opacity=".6"/>
+                  <stop offset=".62" stop-color="#e7c184" stop-opacity=".85"/>
+                  <stop offset="1" stop-color="#e9a1ad" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="heroComet" x1="0" y1="0" x2="1" y2="0">
+                  <stop stop-color="#8fd6cb" stop-opacity="0"/>
+                  <stop offset=".55" stop-color="#8fd6cb" stop-opacity=".55"/>
+                  <stop offset="1" stop-color="#f7e3b8" stop-opacity=".95"/>
+                </linearGradient>
+              </defs>
+              <circle cx="500" cy="300" r="250" fill="url(#heroHalo)"/>
+              <g class="hero-rings" stroke="#e7c184" stroke-opacity=".18">
+                <ellipse cx="500" cy="300" rx="330" ry="142" transform="rotate(-16 500 300)"/>
+                <ellipse cx="500" cy="300" rx="248" ry="232" stroke-opacity=".11" transform="rotate(22 500 300)"/>
+                <ellipse cx="500" cy="300" rx="170" ry="310" stroke-opacity=".08" transform="rotate(54 500 300)"/>
+                <circle cx="500" cy="300" r="4" fill="#e7c184" fill-opacity=".8" stroke="none"/>
+                <circle cx="815" cy="205" r="2.4" fill="#8fd6cb" fill-opacity=".8" stroke="none"/>
+                <circle cx="196" cy="382" r="2" fill="#e9a1ad" fill-opacity=".8" stroke="none"/>
+              </g>
+              <g class="hero-constellation" stroke="url(#heroLine)" stroke-width="1.2" stroke-linecap="round">
+                <path d="M128 406 L214 344 L294 370 L366 256 L456 300 L548 212 L646 252 L734 168 L844 198" stroke-dasharray="4 9"/>
+                <path d="M366 256 L414 158 L548 212" stroke-opacity=".55" stroke-dasharray="2 8"/>
+                <path d="M646 252 L704 354 L844 198" stroke-opacity=".4" stroke-dasharray="2 8"/>
+              </g>
+              <g class="hero-stars" fill="#f7e3b8">
+                <circle cx="128" cy="406" r="2.4"/><circle cx="214" cy="344" r="1.8"/><circle cx="294" cy="370" r="1.4"/>
+                <circle cx="366" cy="256" r="2.8" fill="#8fd6cb"/><circle cx="456" cy="300" r="1.7"/><circle cx="548" cy="212" r="2.3"/>
+                <circle cx="646" cy="252" r="1.5"/><circle cx="734" cy="168" r="2.1"/><circle cx="844" cy="198" r="1.4"/>
+                <circle cx="414" cy="158" r="1.2"/><circle cx="704" cy="354" r="1.2"/>
+              </g>
+              <g class="hero-comet hero-comet-a">
+                <path d="M74 476 C 172 432, 232 398, 332 342" stroke="url(#heroComet)" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="332" cy="342" r="3.4" fill="#f7e3b8"/>
+                <circle cx="332" cy="342" r="10" fill="#e7c184" fill-opacity=".12"/>
+              </g>
+              <g class="hero-comet hero-comet-b">
+                <path d="M742 476 C 690 414, 640 386, 588 340" stroke="url(#heroComet)" stroke-width="1" stroke-linecap="round" stroke-opacity=".6"/>
+                <circle cx="588" cy="340" r="2.3" fill="#8fd6cb"/>
+              </g>
+              <g class="hero-comet hero-comet-c">
+                <path d="M900 112 C 846 160, 818 192, 782 238" stroke="url(#heroComet)" stroke-width=".8" stroke-linecap="round" stroke-opacity=".5"/>
+                <circle cx="782" cy="238" r="1.7" fill="#e9a1ad"/>
+              </g>
+            </svg>
+          </div>
+          <p class="eyebrow reveal">uma vida por vez</p>
+          <h1 id="homeTitle" class="display reveal delay-1">A Lei<br /><em>da Vida</em></h1>
+          <p class="lede reveal delay-2">Toda vida é uma hipótese. Aqui você vive uma — e descobre o que ela cobra, o que ela dá e o que fica quando você parte.</p>
+          <p class="home-proof reveal delay-2"><strong id="homePossibilities">100.000+</strong> vidas possíveis <span class="muted">· 4 classes · 24 mundos · 40 origens · <span id="homeScenes">248 mil</span> cenas · escolhas ramificadas</span></p>
+
+          <div class="mode-grid reveal delay-3">
+            <button class="mode-card tilt" data-go="story-mode">
+              <span class="mode-num">01</span>
+              <span class="mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M10 38c0-9 6-15 14-15s14-5 14-13" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="38" r="2.4" fill="currentColor"/><circle cx="38" cy="10" r="2.4" fill="currentColor"/><path d="M18 30c3-2 6-2 9 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="mode-art" aria-hidden="true">
+                <svg viewBox="0 0 320 190" fill="none">
+                  <defs>
+                    <linearGradient id="storyPath" x1="0" y1="1" x2="1" y2="0">
+                      <stop stop-color="#8fd6cb" stop-opacity="0"/><stop offset=".45" stop-color="#8fd6cb" stop-opacity=".7"/><stop offset="1" stop-color="#e7c184" stop-opacity=".95"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M18 162 C 78 128, 84 76, 146 92 S 226 132, 258 60 S 292 42, 306 20" stroke="url(#storyPath)" stroke-width="1.4" stroke-linecap="round"/>
+                  <path d="M146 92 C 154 64, 180 50, 206 38" stroke="#8fd6cb" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 7"/>
+                  <path d="M206 38 C 222 58, 238 76, 258 60" stroke="#e7c184" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 7"/>
+                  <circle cx="18" cy="162" r="2.2" fill="#e9a1ad"/>
+                  <circle cx="146" cy="92" r="3" fill="#e7c184"/>
+                  <circle cx="206" cy="38" r="1.8" fill="#8fd6cb"/>
+                  <circle cx="258" cy="60" r="2.2" fill="#e9a1ad"/>
+                  <circle cx="306" cy="20" r="3.4" fill="#f7e3b8"/>
+                  <circle cx="306" cy="20" r="11" fill="#e7c184" fill-opacity=".1"/>
+                  <path d="M56 48 h5 M58.5 45.5 v5 M246 116 h4 M248 114 v4" stroke="#f7e3b8" stroke-opacity=".7" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="mode-title">Criar história</span>
+              <span class="mode-desc">Nasça em outra vida. Escolha, erre, ame, perca. Chegue até o fim — ou até onde o fim chegar primeiro.</span>
+              <span class="mode-cta">Escolher um destino <span aria-hidden="true">→</span></span>
+            </button>
+
+            <button class="mode-card tilt" data-go="portrait-setup">
+              <span class="mode-num">02</span>
+              <span class="mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><circle cx="34" cy="14" r="3" fill="currentColor"/><path d="M6 34c8-4 10 2 16-4s10-2 20-10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="10" cy="36" r="1.6" fill="currentColor" opacity=".6"/><circle cx="22" cy="28" r="1.6" fill="currentColor" opacity=".6"/></svg>
+              </span>
+              <span class="mode-art" aria-hidden="true">
+                <svg viewBox="0 0 320 190" fill="none">
+                  <defs>
+                    <linearGradient id="portraitTrail" x1="0" y1="0" x2="1" y2="1">
+                      <stop stop-color="#b9a2ef" stop-opacity="0"/><stop offset=".5" stop-color="#8fd6cb" stop-opacity=".7"/><stop offset="1" stop-color="#f7e3b8" stop-opacity=".95"/>
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="206" cy="92" rx="94" ry="58" transform="rotate(-18 206 92)" stroke="#e7c184" stroke-opacity=".18"/>
+                  <ellipse cx="206" cy="92" rx="58" ry="92" transform="rotate(28 206 92)" stroke="#8fd6cb" stroke-opacity=".13"/>
+                  <path d="M74 156 C 118 126, 146 118, 196 90" stroke="url(#portraitTrail)" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="196" cy="90" r="4.5" fill="#f7e3b8"/>
+                  <circle cx="196" cy="90" r="14" fill="#e7c184" fill-opacity=".11"/>
+                  <circle cx="118" cy="62" r="2" fill="#8fd6cb"/>
+                  <circle cx="248" cy="48" r="1.8" fill="#e9a1ad"/>
+                  <circle cx="272" cy="132" r="2.4" fill="#b9a2ef"/>
+                  <path d="M118 62 L196 90 L248 48 M196 90 L272 132" stroke="#8fd6cb" stroke-opacity=".3" stroke-width="1" stroke-dasharray="2 7"/>
+                </svg>
+              </span>
+              <span class="mode-title">Criar retrato</span>
+              <span class="mode-desc">Transforme as pessoas da sua vida em cometas e assista ao filme curto de uma existência.</span>
+              <span class="mode-cta">Abrir o céu <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+
+          <div class="home-resume reveal delay-4" id="homeResume" hidden>
+            <div>
+              <span class="eyebrow">história em andamento</span>
+              <strong id="resumeTitle">—</strong>
+              <span id="resumeMeta" class="muted">—</span>
+            </div>
+            <button class="ghost" id="resumeBtn">Continuar</button>
+          </div>
+
+          <p class="home-note reveal delay-4">Seus dados ficam neste dispositivo. Nada é enviado, nada é coletado.</p>
+        </div>
+      </section>
+
+      <!-- ============ STORY MODE ============ -->
+      <section class="screen" id="screen-story-mode" data-screen="story-mode" aria-labelledby="modeTitle">
+        <div class="screen-inner narrow">
+          <button class="back" data-nav="home" aria-label="Voltar">←</button>
+          <p class="eyebrow">criar história</p>
+          <h2 id="modeTitle" class="title">Como você quer começar?</h2>
+          <p class="sub">Duas portas. A primeira abre para uma vida inventada; a segunda, para a sua.</p>
+
+          <div class="choice-grid">
+            <button class="panel choice-card tilt" data-story="random">
+              <span class="choice-art" aria-hidden="true">
+                <svg viewBox="0 0 260 180" fill="none">
+                  <circle cx="190" cy="82" r="46" stroke="#e7c184" stroke-opacity=".16"/>
+                  <circle cx="190" cy="82" r="26" stroke="#8fd6cb" stroke-opacity=".18"/>
+                  <path d="M190 36 V128 M144 82 H236 M157 49 L223 115 M223 49 L157 115" stroke="#e7c184" stroke-opacity=".16" stroke-width=".8"/>
+                  <circle cx="190" cy="82" r="4" fill="#f7e3b8"/>
+                  <circle cx="190" cy="82" r="13" fill="#e7c184" fill-opacity=".12"/>
+                  <circle cx="148" cy="54" r="1.7" fill="#8fd6cb"/><circle cx="232" cy="112" r="2" fill="#e9a1ad"/><circle cx="222" cy="42" r="1.4" fill="#b9a2ef"/>
+                </svg>
+              </span>
+              <span class="choice-tag">aleatório</span>
+              <span class="choice-title">Deixe o acaso decidir</span>
+              <span class="choice-text">Você escolhe a classe social e nasce. O resto — cidade, família, temperamento, encontros, perdas — é gerado por uma semente única. Cada vida é irrepetível.</span>
+              <span class="choice-list">
+                <span>4 classes, mundos infinitos</span>
+                <span>escolhas com consequências psicológicas</span>
+                <span>do nascimento à morte</span>
+              </span>
+              <span class="choice-cta">Nascer <span aria-hidden="true">→</span></span>
+            </button>
+
+            <button class="panel choice-card tilt" data-story="custom">
+              <span class="choice-art" aria-hidden="true">
+                <svg viewBox="0 0 260 180" fill="none">
+                  <path d="M132 134 L96 102 L120 62 L172 48 L206 84 L178 126 Z" stroke="#e7c184" stroke-opacity=".24" stroke-dasharray="3 7"/>
+                  <path d="M96 102 L172 48 M120 62 L178 126 M132 134 L206 84" stroke="#8fd6cb" stroke-opacity=".18" stroke-width=".8"/>
+                  <circle cx="132" cy="134" r="2.2" fill="#e9a1ad"/><circle cx="96" cy="102" r="2.6" fill="#8fd6cb"/><circle cx="120" cy="62" r="2" fill="#b9a2ef"/><circle cx="172" cy="48" r="3" fill="#f7e3b8"/><circle cx="206" cy="84" r="2.2" fill="#e7c184"/><circle cx="178" cy="126" r="1.8" fill="#e9a1ad"/>
+                  <circle cx="172" cy="48" r="12" fill="#e7c184" fill-opacity=".1"/>
+                  <path d="M36 40 h4 M38 38 v4 M224 142 h4 M226 140 v4" stroke="#f7e3b8" stroke-opacity=".6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="choice-tag">personalizado</span>
+              <span class="choice-title">Escreva quem importa</span>
+              <span class="choice-text">Você nomeia as pessoas, diz quando entraram e quando partiram, e deixa uma frase sobre cada uma. O algoritmo tece a narrativa entre esses marcos.</span>
+              <span class="choice-list">
+                <span>nomes, datas e memórias reais</span>
+                <span>casamento, perdas e reencontros</span>
+                <span>um retrato cometa da sua constelação</span>
+              </span>
+              <span class="choice-cta">Escrever <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CLASS ============ -->
+      <section class="screen" id="screen-class" data-screen="class" aria-labelledby="classTitle">
+        <div class="screen-inner">
+          <button class="back" data-nav="story-mode" aria-label="Voltar">←</button>
+          <p class="eyebrow">o primeiro dado</p>
+          <h2 id="classTitle" class="title">Onde você nasce?</h2>
+          <p class="sub">A classe é o ponto de partida, nunca o roteiro. Cada uma abre um mundo aleatório — e todos os mundos têm saída.</p>
+
+          <form id="birthForm" autocomplete="off">
+            <div class="birth-fields">
+              <label class="field">
+                <span>Seu nome</span>
+                <input id="playerName" name="playerName" maxlength="26" placeholder="deixe vazio para o acaso escolher" />
+              </label>
+              <label class="field">
+                <span>Semente <em>opcional</em></span>
+                <input id="seedInput" name="seedInput" maxlength="40" placeholder="ex.: maré-1987 — compartilhe para viver o mesmo mundo" />
+              </label>
+            </div>
+
+            <div class="class-grid" id="classGrid" role="radiogroup" aria-label="Classe social">
+              <button type="button" class="class-card tilt" data-class="baixa" role="radio" aria-checked="false">
+                <span class="class-swatch" style="--sw:#d98b5f"></span>
+                <span class="class-art" aria-hidden="true">
+                  <svg viewBox="0 0 150 100" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 82h138" stroke-opacity=".35"/><path d="M16 82V56l17-12 17 12v26M50 82V64l15-10 15 10v18M84 82V48l19-14 19 14v34" stroke-opacity=".55"/>
+                    <path d="M23 60h8M58 68h7M93 56h8M112 64h6" stroke-opacity=".7"/><circle cx="124" cy="27" r="9" stroke-opacity=".35"/><path d="M124 18v18M115 27h18" stroke-opacity=".2"/>
+                    <path d="M30 38c7-8 15-8 22 0M104 34c4-5 9-5 13 0" stroke-opacity=".2"/>
+                  </svg>
+                </span>
+                <span class="class-name">Classe baixa</span>
+                <span class="class-desc">Pouco dinheiro, muita rua. A vida começa antes do sol e aprende a dividir o pouco.</span>
+                <span class="class-note">recursos escassos · comunidade forte · risco alto</span>
+              </button>
+              <button type="button" class="class-card tilt" data-class="media" role="radio" aria-checked="false">
+                <span class="class-swatch" style="--sw:#7fb8a8"></span>
+                <span class="class-art" aria-hidden="true">
+                  <svg viewBox="0 0 150 100" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 84h134" stroke-opacity=".35"/><path d="M16 84V38h26v46M50 84V24h30v60M88 84V46h24v38M120 84V32h18v52" stroke-opacity=".55"/>
+                    <path d="M23 48h7M23 58h7M23 68h7M57 34h7M57 44h7M57 54h7M57 64h7M95 54h6M95 64h6M126 42h6M126 52h6M126 62h6" stroke-opacity=".7"/>
+                    <circle cx="65" cy="12" r="7" stroke-opacity=".4"/><path d="M65 7v5l4 2" stroke-opacity=".5"/>
+                    <path d="M32 30c4-5 9-5 13 0M104 38c3-4 7-4 10 0" stroke-opacity=".18"/>
+                  </svg>
+                </span>
+                <span class="class-name">Classe média</span>
+                <span class="class-desc">Contas no fim do mês, expectativas no começo. O equilíbrio é uma corda bamba.</span>
+                <span class="class-note">estabilidade frágil · educação em disputa · dívida fácil</span>
+              </button>
+              <button type="button" class="class-card tilt" data-class="rica" role="radio" aria-checked="false">
+                <span class="class-swatch" style="--sw:#d7b06a"></span>
+                <span class="class-art" aria-hidden="true">
+                  <svg viewBox="0 0 150 100" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 84h134" stroke-opacity=".35"/><path d="M22 84V50l20-16 20 16v34M68 84V36l20-14 20 14v48M112 84V56l14-10 14 10v28" stroke-opacity=".55"/>
+                    <path d="M29 56h7M29 66h7M46 56h7M46 66h7M75 44h7M75 54h7M75 64h7M94 44h7M94 54h7M94 64h7M119 62h6" stroke-opacity=".7"/>
+                    <path d="M18 84v-8h118v8M12 50h6M112 56h5" stroke-opacity=".3"/>
+                    <path d="M46 90c7-3 12 3 19 0s12 3 19 0 12 3 19 0" stroke-opacity=".4"/>
+                    <circle cx="121" cy="22" r="7" stroke-opacity=".3"/><path d="M121 15v14M114 22h14" stroke-opacity=".18"/>
+                  </svg>
+                </span>
+                <span class="class-name">Classe rica</span>
+                <span class="class-desc">Portas abertas, salas silenciosas. O privilégio também cobra o seu preço.</span>
+                <span class="class-note">dinheiro · expectativa · solidão possível</span>
+              </button>
+              <button type="button" class="class-card tilt" data-class="elite" role="radio" aria-checked="false">
+                <span class="class-swatch" style="--sw:#b39ae8"></span>
+                <span class="class-art" aria-hidden="true">
+                  <svg viewBox="0 0 150 100" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 84h134" stroke-opacity=".35"/><path d="M34 84V54l26-16 26 16v30M86 84V62l16-10 16 10v22" stroke-opacity=".55"/>
+                    <path d="M46 62h8M46 72h8M66 62h8M66 72h8M94 68h7" stroke-opacity=".7"/>
+                    <path d="M75 10l7 12 14 3-10 10 2 14-13-7-13 7 2-14-10-10 14-3z" stroke-opacity=".6"/>
+                    <circle cx="75" cy="29" r="19" stroke-opacity=".18" stroke-dasharray="2 6"/>
+                    <path d="M24 34h4M26 32v4M122 44h4M124 42v4" stroke-opacity=".55"/>
+                  </svg>
+                </span>
+                <span class="class-name">Elite</span>
+                <span class="class-desc">Seu sobrenome abre portas que você nem vê. E fecha outras sem aviso.</span>
+                <span class="class-note">poder · legado · liberdade vigiada</span>
+              </button>
+            </div>
+
+            <p class="hint" id="classHint">Escolha uma classe para nascer. O mundo será sorteado a partir dela.</p>
+            <div class="form-actions">
+              <button class="primary" type="submit" id="bornBtn" disabled>Nascer <span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ LIFE ============ -->
+      <section class="screen" id="screen-life" data-screen="life" aria-labelledby="beatTitle">
+        <canvas class="life-scene" id="lifeScene" aria-hidden="true"></canvas>
+        <div class="life-veil" aria-hidden="true"></div>
+
+        <header class="hud">
+          <div class="hud-id">
+            <span class="hud-chapter" id="beatStage">—</span>
+            <span class="hud-name" id="lifeName">—</span>
+            <span class="hud-world" id="lifeWorld">—</span>
+          </div>
+          <div class="hud-clock">
+            <span class="hud-year" id="lifeYear">—</span>
+            <span class="hud-age" id="lifeAge">—</span>
+          </div>
+          <div class="hud-actions">
+            <button type="button" class="hud-btn" id="openTrends">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17l5-6 4 3 4-7 5 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Tendências</span>
+            </button>
+            <button type="button" class="hud-btn" id="lifeSoundBtn" aria-pressed="false" aria-label="Ligar ambiente sonoro">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 6v12l-4.8-3.5H4v-5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Som</span>
+            </button>
+            <button type="button" class="hud-btn" id="lifeJournalBtn" aria-expanded="false" aria-controls="lifeJournal">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v13H7.5A2.5 2.5 0 0 1 5 17.5v-13Z" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 8h5M8.5 11.5h5M8.5 15h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <span>Diário</span>
+            </button>
+            <button type="button" class="hud-btn hud-btn-quiet" id="lifeExit" aria-label="Sair da história">✕</button>
+          </div>
+        </header>
+        <div class="hud-progress" aria-hidden="true"><span id="lifeProgress"></span></div>
+
+        <div class="hud-stats" id="stats" aria-label="Estado da vida"></div>
+
+        <div class="beat-layer">
+          <article class="beat-card" id="narrative" aria-live="polite">
+            <h2 id="beatTitle" class="beat-title">—</h2>
+            <div id="beatText" class="beat-text"></div>
+            <div id="outcome" class="outcome" hidden>
+              <p class="outcome-label">o que aconteceu</p>
+              <div id="outcomeText"></div>
+              <p class="insight" id="outcomeInsight"></p>
+              <button type="button" class="fx-toggle" id="fxToggle" aria-expanded="false" aria-controls="outcomeDeltas">Ver efeitos</button>
+              <div class="deltas" id="outcomeDeltas"></div>
+            </div>
+            <div id="choices" class="choices"></div>
+            <button class="primary continue" id="continueBtn" hidden>Continuar <span aria-hidden="true">→</span></button>
+            <p class="key-hint" id="keyHint">1 · 2 · 3 para escolher · Enter para continuar</p>
+          </article>
+        </div>
+
+        <div class="chapter-veil" id="chapterVeil" aria-hidden="true"><span id="chapterVeilText"></span></div>
+
+        <aside class="journal" id="lifeJournal" hidden aria-label="Diário da vida">
+          <header class="journal-top">
+            <span class="eyebrow">diário da vida</span>
+            <button type="button" class="hud-btn hud-btn-quiet" id="lifeJournalClose" aria-label="Fechar diário">✕</button>
+          </header>
+          <div class="journal-body">
+            <section class="side-block">
+              <span class="eyebrow" id="lifeClass">—</span>
+              <h3>Sua vida até aqui</h3>
+              <ol class="timeline" id="timeline"></ol>
+            </section>
+            <section class="side-block side-constellation">
+              <span class="eyebrow">sua constelação</span>
+              <div class="mini-constellation" id="lifeConstellation" aria-hidden="true"></div>
+            </section>
+            <section class="side-block side-seed">
+              <span class="eyebrow">semente</span>
+              <code id="lifeSeed">—</code>
+              <button type="button" class="tiny" id="copySeed">copiar</button>
+            </section>
+            <section class="side-block side-texture">
+              <span class="eyebrow">textura da vida</span>
+              <div class="texture-tags" id="lifeTexture"></div>
+            </section>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ============ END ============ -->
+      <section class="screen" id="screen-end" data-screen="end" aria-labelledby="endTitle">
+        <div class="screen-inner end-wrap">
+          <p class="eyebrow" id="endEyebrow">o fim</p>
+          <h2 id="endTitle" class="display end-title">—</h2>
+          <p class="end-epitaph" id="endEpitaph">—</p>
+          <div class="end-meta" id="endMeta"></div>
+          <div class="end-constellation" id="endConstellation" aria-hidden="true"></div>
+
+          <div class="end-grid">
+            <div class="panel end-card">
+              <h3>Quem você foi</h3>
+              <p id="endPortrait">—</p>
+              <div class="end-stats" id="endStats"></div>
+            </div>
+            <div class="panel end-card">
+              <h3>As leis da sua vida</h3>
+              <ul class="laws" id="endLaws"></ul>
+            </div>
+          </div>
+
+          <div class="panel end-timeline">
+            <div class="panel-head">
+              <h3>A curva da vida</h3>
+              <p class="muted">cinco dimensões, ano a ano</p>
+            </div>
+            <div class="end-trends" id="endTrends"></div>
+          </div>
+
+          <div class="panel end-timeline">
+            <h3>A linha do tempo</h3>
+            <ol class="timeline wide" id="endTimeline"></ol>
+          </div>
+
+          <div class="end-actions">
+            <button class="primary" id="endPortraitBtn">Criar retrato desta vida <span aria-hidden="true">→</span></button>
+            <button class="ghost" id="endExportBtn">Baixar história</button>
+            <button class="ghost" id="endReplayBtn">Viver outra vida</button>
+            <button class="ghost" id="endHomeBtn">Início</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CUSTOM STORY ============ -->
+      <section class="screen" id="screen-custom" data-screen="custom" aria-labelledby="customTitle">
+        <div class="screen-inner">
+          <button class="back" data-nav="story-mode" aria-label="Voltar">←</button>
+          <p class="eyebrow">história personalizada</p>
+          <h2 id="customTitle" class="title">As pessoas da sua vida</h2>
+          <p class="sub">Você dá os nomes e as datas. O algoritmo encontra o que acontece entre elas — e escreve a vida que coube nesse intervalo.</p>
+
+          <form id="customForm" autocomplete="off">
+            <div class="panel form-panel">
+              <h3 class="panel-title">Você</h3>
+              <div class="grid-3">
+                <label class="field"><span>Seu nome</span><input id="csName" maxlength="26" required placeholder="como te chamam" /></label>
+                <label class="field"><span>Ano de nascimento</span><input id="csBirth" type="number" inputmode="numeric" min="1900" max="2025" value="1988" required /></label>
+                <label class="field"><span>Ano da sua morte <em>opcional</em></span><input id="csDeath" type="number" inputmode="numeric" min="1900" max="2120" placeholder="o acaso decide" /></label>
+              </div>
+              <div class="grid-2">
+                <label class="field"><span>Lugar</span><input id="csPlace" maxlength="40" placeholder="cidade, bairro, interior…" /></label>
+                <label class="field"><span>Tom da história</span>
+                  <select id="csTone">
+                    <option value="lirico">Lírico e luminoso</option>
+                    <option value="agridoce" selected>Agridoce, como a vida</option>
+                    <option value="grave">Grave e íntimo</option>
+                    <option value="epico">Épico e familiar</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field"><span>Uma frase sobre você <em>opcional</em></span><input id="csNote" maxlength="120" placeholder="alguém que aprendeu a ficar" /></label>
+            </div>
+
+            <div class="panel form-panel">
+              <div class="panel-head">
+                <h3 class="panel-title">Sua constelação</h3>
+                <button type="button" class="ghost small" id="addPersonCustom">+ Adicionar 1 pessoa</button>
+              </div>
+              <p class="panel-sub">Adicione uma pessoa por vez, até 50. Quem entra, quando entra, quando parte e o que essa pessoa deixou. As datas viram cenas na narrativa e cometas no retrato.</p>
+              <div class="cast-list" id="customCast"></div>
+              <p class="hint">Mínimo sugerido: pai e mãe. Sem pessoas, a história ainda nasce — só que mais sozinha.</p>
+            </div>
+
+            <div class="panel form-panel">
+              <h3 class="panel-title">Casamento <em>opcional</em></h3>
+              <div class="grid-3">
+                <label class="field"><span>Nome do par</span><input id="csPartner" maxlength="26" placeholder="deixe vazio se não houver" /></label>
+                <label class="field"><span>Ano do casamento</span><input id="csWedding" type="number" inputmode="numeric" min="1900" max="2120" placeholder="ex.: 2014" /></label>
+                <label class="field"><span>O casamento</span>
+                  <select id="csWeddingTone">
+                    <option value="feliz" selected>Um começo feliz</option>
+                    <option value="duro">Um começo difícil</option>
+                    <option value="tardio">Tardio, mas verdadeiro</option>
+                    <option value="breve">Breve, e inesquecível</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="primary" type="submit">Escrever minha história <span aria-hidden="true">→</span></button>
+              <button class="ghost" type="button" id="customDemo">Preencher um exemplo</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ NARRATIVE ============ -->
+      <section class="screen" id="screen-narrative" data-screen="narrative" aria-labelledby="narrTitle">
+        <div class="narrative-wrap">
+          <header class="narrative-head">
+            <button class="back" data-nav="custom" aria-label="Voltar">←</button>
+            <div>
+              <p class="eyebrow" id="narrEyebrow">sua história</p>
+              <h2 id="narrTitle" class="title">—</h2>
+              <p class="sub" id="narrMeta">—</p>
+            </div>
+            <div class="narrative-actions">
+              <button class="ghost small" id="narrPortrait">Assistir retrato</button>
+              <button class="ghost small" id="narrExport">Baixar</button>
+            </div>
+          </header>
+          <div class="narrative-constellation" id="narrConstellation" aria-hidden="true"></div>
+
+          <div class="narrative-body">
+            <article class="story-reader" id="narrChapters"></article>
+            <aside class="narrative-side">
+              <div class="panel">
+                <h3>Quem caminhou com você</h3>
+                <ul class="cast-chips" id="narrCast"></ul>
+              </div>
+              <div class="panel">
+                <h3>Datas que ficaram</h3>
+                <ol class="timeline" id="narrTimeline"></ol>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PORTRAIT SETUP ============ -->
+      <section class="screen" id="screen-portrait-setup" data-screen="portrait-setup" aria-labelledby="portraitTitle">
+        <div class="screen-inner">
+          <button class="back" data-nav="home" aria-label="Voltar">←</button>
+          <p class="eyebrow">criar retrato</p>
+          <h2 id="portraitTitle" class="title">Um céu para a sua vida</h2>
+          <p class="sub">Cada pessoa vira um cometa. Todos sobem na mesma direção, no mesmo céu. Quem parte desvia; quem muda, muda de cor; quem some e volta, some e volta. A câmera abre o suficiente para ninguém desaparecer sem ser visto.</p>
+
+          <form id="portraitForm" autocomplete="off">
+            <div class="portrait-layout">
+              <div class="portrait-main">
+                <div class="panel form-panel">
+                  <div class="grid-3">
+                    <label class="field"><span>Título do retrato</span><input id="ptTitle" maxlength="40" placeholder="A vida de…" /></label>
+                    <label class="field"><span>Início</span><input id="ptStart" type="number" inputmode="numeric" min="1900" max="2120" placeholder="automático" /></label>
+                    <label class="field"><span>Fim</span><input id="ptEnd" type="number" inputmode="numeric" min="1900" max="2120" placeholder="automático" /></label>
+                  </div>
+                  <div class="grid-2">
+                    <label class="field"><span>Duração <em>máx. 2 min</em></span>
+                      <select id="ptDuration">
+                        <option value="30" selected>30 segundos</option>
+                        <option value="45">45 segundos</option>
+                        <option value="60">1 minuto</option>
+                        <option value="120">2 minutos — o limite</option>
+                      </select>
+                    </label>
+                    <label class="field"><span>Trilha</span>
+                      <select id="ptMusic">
+                        <option value="on" selected>Com som (generativo)</option>
+                        <option value="off">Sem som</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="panel form-panel">
+                  <div class="panel-head">
+                    <h3 class="panel-title">Os cometas</h3>
+                    <button type="button" class="ghost small" id="addPersonPortrait">+ Adicionar 1 pessoa</button>
+                  </div>
+                  <p class="panel-sub">Adicione uma pessoa por vez, até 50. O eu fica no centro; o pai, à direita; a mãe, à esquerda. Quem entra, quem muda e quem parte ganha um cometa próprio na viagem vertical.</p>
+                  <div class="cast-list" id="portraitCast"></div>
+                  <div class="cast-actions">
+                    <button type="button" class="tiny" id="loadExample">carregar exemplo</button>
+                    <button type="button" class="tiny" id="importPortraitBtn">importar dados (.json)</button>
+                    <input type="file" id="importPortraitFile" accept="application/json,.json" hidden />
+                  </div>
+                </div>
+              </div>
+
+              <aside class="portrait-side">
+                <div class="panel preview-card">
+                  <div class="preview-sky" aria-hidden="true">
+                    <div class="preview-orbit o1"></div><div class="preview-orbit o2"></div><div class="preview-orbit o3"></div>
+                    <div class="preview-moon"></div>
+                    <div class="preview-comet c1"></div><div class="preview-comet c2"></div><div class="preview-comet c3"></div><div class="preview-comet c4"></div>
+                  </div>
+                  <h3>Prévia</h3>
+                  <p id="portraitPreviewText" class="muted">O céu espera por nomes.</p>
+                  <button class="primary" type="submit" id="startPortraitBtn">Assistir <span aria-hidden="true">→</span></button>
+                  <p class="hint">O filme tem 30 segundos por omissão (máximo 2 minutos). Você pode pausar, rever, baixar em vídeo ou gerar um kit de gravação assistida.</p>
+                </div>
+                <div class="panel note-card">
+                  <h3>Para enviar a alguém</h3>
+                  <p>Assista uma vez, ajuste o que quiser e use <strong>Baixar filme</strong> para gerar um <code>.webm</code> com imagem e som. Se preferir, gere um <strong>Kit de vídeo</strong> para gravação assistida ou exporte os dados para abrir em qualquer dispositivo.</p>
+                </div>
+              </aside>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ PORTRAIT ============ -->
+      <section class="screen screen-full" id="screen-portrait" data-screen="portrait" aria-label="Retrato em cometas">
+        <div class="portrait-stage">
+          <canvas id="portraitCanvas" role="img" aria-label="Retrato da vida em cometas"></canvas>
+          <div class="p-vignette" aria-hidden="true"></div>
+          <div class="p-grain" aria-hidden="true"></div>
+          <div class="p-frame" aria-hidden="true"></div>
+          <div class="p-ui">
+            <div class="p-top">
+              <button class="icon-btn" id="pExit" aria-label="Sair do retrato">←</button>
+              <span class="p-title" id="pTitle">—</span>
+              <button class="icon-btn" id="pSound" aria-label="Ligar ou desligar som">♪</button>
+            </div>
+            <div class="p-bottom">
+              <div class="p-progress"><div class="p-bar" id="pBar"></div></div>
+              <div class="p-controls">
+                <button class="p-btn" id="pPlay">Pausar</button>
+                <button class="p-btn" id="pSkip">Pular</button>
+                <button class="p-btn" id="pRestart">Recomeçar</button>
+                <button class="p-btn" id="pVideo">Baixar filme</button>
+                <button class="p-btn" id="pPoster">Pôster</button>
+                <button class="p-btn" id="pJson">Dados</button>
+                <button class="p-btn" id="pKit">Kit de vídeo</button>
+                <button class="p-btn" id="pFullscreen">Tela cheia</button>
+              </div>
+              <div class="p-record" id="pRecord" hidden>
+                <span class="rec-dot"></span>
+                <span id="pRecordText">gravando…</span>
+                <div class="rec-progress"><div id="pRecordBar"></div></div>
+                <button class="tiny" id="pRecordCancel">cancelar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LIBRARY ============ -->
+      <section class="screen" id="screen-library" data-screen="library" aria-labelledby="libTitle">
+        <div class="screen-inner">
+          <button class="back" data-nav="home" aria-label="Voltar">←</button>
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">no seu dispositivo</p>
+              <h2 id="libTitle" class="title">Meus arquivos</h2>
+            </div>
+            <div class="lib-actions">
+              <button class="ghost small" id="libImportBtn">Importar .json</button>
+              <input type="file" id="libImportFile" accept="application/json,.json" hidden />
+            </div>
+          </div>
+          <p class="sub">Histórias e retratos salvos neste navegador. Exporte para guardar fora dele ou abrir em outro lugar.</p>
+          <div class="lib-list" id="libList"></div>
+          <div class="lib-empty" id="libEmpty" hidden>
+            <p>Nada salvo ainda.</p>
+            <button class="primary" data-go="story-mode">Criar a primeira história</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="screen" id="screen-about" data-screen="about" aria-labelledby="aboutTitle">
+        <div class="screen-inner narrow">
+          <button class="back" data-nav="home" aria-label="Voltar">←</button>
+          <p class="eyebrow">como funciona</p>
+          <h2 id="aboutTitle" class="title">A mecânica de uma vida</h2>
+
+          <div class="about-grid">
+            <article class="panel about-card tilt reveal-on-scroll">
+              <span class="about-num">01</span>
+              <h3>Uma semente, um mundo</h3>
+              <p>O jogo não sorteia apenas nomes. Ele sorteia cidade, época, família, temperamento e o jeito como o mundo trata você. A mesma classe social pode produzir uma infância de rua ou uma casa silenciosa com piscina. A semente aparece no canto da tela: compartilhe-a e outra pessoa vive o mesmo ponto de partida — as escolhas, porém, serão dela.</p>
+            </article>
+            <article class="panel about-card tilt reveal-on-scroll">
+              <span class="about-num">02</span>
+              <h3>Psicologia, não destino</h3>
+              <p>Por trás de cada escolha há cinco estados — saúde, vínculos, propósito, recursos e equilíbrio — e traços inspirados nos cinco grandes fatores da personalidade, além de um estilo de apego formado na primeira infância. Nenhuma escolha é só boa ou só má: segurança compra estabilidade e cobra crescimento; risco compra liberdade e cobra chão. O jogo mostra o preço, não a sentença.</p>
+            </article>
+            <article class="panel about-card tilt reveal-on-scroll">
+              <span class="about-num">03</span>
+              <h3>A morte faz parte</h3>
+              <p>A vida pode terminar cedo. Acidentes, doenças e desgaste existem, e a probabilidade cresce com a idade e com o que você fez do corpo. Chegar aos noventa não é prêmio de virtude; morrer aos trinta não é castigo. O fim é gerado, não escolhido — como na vida.</p>
+            </article>
+            <article class="panel about-card tilt reveal-on-scroll">
+              <span class="about-num">04</span>
+              <h3>Cometas não mentem</h3>
+              <p>No retrato, cada pessoa é um cometa que avança na mesma direção que você. O ano de saída é o ano em que o cometa desvia. Quem muda, muda de cor devagar. Quem some e volta, some e volta. A câmera se afasta para que ninguém desapareça fora do quadro. São no máximo dois minutos — porque algumas despedidas só cabem inteiras quando são breves.</p>
+            </article>
+            <article class="panel about-card tilt reveal-on-scroll">
+              <span class="about-num">05</span>
+              <h3>Seus dados são seus</h3>
+              <p>Tudo é local: nada de contas, servidores ou rastreamento. As histórias ficam no armazenamento do navegador. Exporte em <code>.json</code> para guardar, <code>.md</code> para ler e <code>.webm</code> para enviar. O arquivo de dados pode ser aberto em qualquer cópia do jogo, inclusive por quem for gravar o vídeo para você.</p>
+            </article>
+            <article class="panel about-card tilt reveal-on-scroll">
+              <span class="about-num">06</span>
+              <h3>Feito para ser sentido</h3>
+              <p>O texto é escrito para ser lido devagar. Não há pontuação, ranking ou final feliz garantido. Há uma vida, com começo, meio e fim — e a pergunta que fica: o que você fez com o tempo que teve?</p>
+            </article>
+          </div>
+
+          <div class="panel about-foot">
+            <p><strong>Privacidade:</strong> este jogo funciona offline depois de carregado. Não envia dados. O vídeo é gravado no seu próprio navegador.</p>
+            <p class="muted">A Lei da Vida · uma experiência narrativa · v1.0</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer id="footer">
+      <span>A Lei da Vida</span>
+      <span class="dot">·</span>
+      <span>toda vida é uma hipótese</span>
+      <span class="footer-spacer"></span>
+      <button data-nav="about">privacidade</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">—</h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script src="js/util.js"></script>
+  <script src="js/worlds.js"></script>
+  <script src="js/psychology.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/possibilities.js"></script>
+  <script src="js/validate.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/portrait.js"></script>
+  <script src="js/visuals.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/trends.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

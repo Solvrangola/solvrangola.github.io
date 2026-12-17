@@ -1,0 +1,20 @@
+node_modules
+.next
+.env
+data/db.json
+data/uploads
+next-env.d.ts
+*.log
+tsconfig.tsbuildinfo
+.env.local
+.env.*.local
+
+# credenciais de deploy (não versionar)
+data/config.json
+
+# arquivo de distribuição gerado localmente
+public/downloads/
+.watchdog.log
+.vercel
+.env*
+pages-dist

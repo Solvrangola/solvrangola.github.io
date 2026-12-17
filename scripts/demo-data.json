@@ -1,0 +1,607 @@
+{
+  "apps": [
+    {
+      "id": "app_solvra-shield",
+      "slug": "solvra-shield",
+      "name": "Solvra Shield",
+      "tagline": "Cibersegurança gerida para infraestruturas críticas",
+      "category": "Proteção",
+      "summary": "Monitorização contínua, deteção de intrusões e resposta a incidentes conduzida por um centro de operações dedicado.",
+      "description": "O Solvra Shield protege endpoints, servidores, redes e identidades. A nossa equipa acompanha os alertas 24/7 e coordena a remediação com o seu departamento de TI.",
+      "version": "3.1.0",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "cover": "/media/capa-solvra-shield.svg",
+      "icon": "/media/icone-shield.svg",
+      "accent": "#E00A18",
+      "featured": false,
+      "published": true,
+      "tags": [
+        "SOC",
+        "Endpoint",
+        "Resposta a incidentes"
+      ],
+      "gallery": [
+        {
+          "src": "/media/shield-soc.svg",
+          "caption": "Centro de operações de segurança SOLVRA"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "dl_shield_1",
+          "href": "/media/solvra-shield-ficha-tecnica.pdf",
+          "meta": "Documentação",
+          "size": "PDF · 2 páginas",
+          "label": "Ficha técnica (PDF)"
+        },
+        {
+          "id": "dl_shield_2",
+          "href": "/media/solvra-shield-notas-de-versao.txt",
+          "meta": "Versão",
+          "size": "TXT",
+          "label": "Notas de versão 3.1.0"
+        }
+      ],
+      "video_url": "",
+      "blocks": [
+        {
+          "id": "blk_shield_1",
+          "body": "Ferramentas sozinhas não travam incidentes. O Solvra Shield junta deteção automatizada a analistas que validam cada alerta e conduzem a resposta.\n\nOs relatórios mensais mostram o que foi detetado, o que foi corrigido e o que precisa de decisão da direção.",
+          "type": "text",
+          "title": "Proteção com equipa, não apenas software"
+        },
+        {
+          "id": "blk_shield_2",
+          "type": "features",
+          "items": [
+            {
+              "text": "Centro de operações com analistas dedicados.",
+              "title": "Monitorização 24/7"
+            },
+            {
+              "text": "Regras comportamentais e inteligência de ameaças.",
+              "title": "Deteção de intrusões"
+            },
+            {
+              "text": "Inventário, priorização e plano de correção.",
+              "title": "Gestão de vulnerabilidades"
+            },
+            {
+              "text": "MFA, revisão de acessos e deteção de abuso.",
+              "title": "Proteção de identidades"
+            },
+            {
+              "text": "Contenção, erradicação e recuperação documentadas.",
+              "title": "Resposta a incidentes"
+            },
+            {
+              "text": "Postura de segurança em linguagem de gestão.",
+              "title": "Relatórios executivos"
+            }
+          ],
+          "title": "O que está incluído"
+        },
+        {
+          "id": "blk_shield_3",
+          "src": "/media/shield-soc.svg",
+          "type": "image",
+          "title": "Centro de operações",
+          "caption": "Analistas SOLVRA acompanham alertas em permanência."
+        }
+      ],
+      "created_at": "2026-12-03T20:44:54.265Z",
+      "updated_at": "2026-12-03T20:44:54.265Z",
+      "search": "'24/7':39 'acompanh':36 'alert':38 'centr':20 'ciberseguranc':3 'conduz':17 'contínu':9 'coorden':41 'crític':7 'dedic':23 'depart':47 'deteçã':10 'endpoints':28 'equip':35 'ger':4 'ident':32 'incident':16 'infraestrutur':6 'intrusõ':12 'monitoriz':8 'oper':22 'proteg':27 'proteçã':50 'red':30 'remedi':43 'respost':14 'servidor':29 'shield':2,26 'solvr':1,25 'ti':49"
+    },
+    {
+      "id": "app_solvra-ledger",
+      "slug": "solvra-ledger",
+      "name": "Solvra Ledger",
+      "tagline": "Faturação, tesouraria e conformidade num só lugar",
+      "category": "Finança",
+      "summary": "Emissão de documentos certificados, conciliação bancária e mapas de gestão com trilhas de auditoria completas.",
+      "description": "O Solvra Ledger substitui a folha de cálculo financeira por um sistema controlado: faturação sequencial, recibos, contas correntes e tesouraria com reconciliação automática.",
+      "version": "1.8.3",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS"
+      ],
+      "cover": "/media/capa-solvra-ledger.svg",
+      "icon": "/media/icone-ledger.svg",
+      "accent": "#B07A00",
+      "featured": false,
+      "published": true,
+      "tags": [
+        "Faturação",
+        "Tesouraria",
+        "Conformidade"
+      ],
+      "gallery": [
+        {
+          "src": "/media/ledger-tesouraria.svg",
+          "caption": "Vista de tesouraria e conciliação bancária"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "dl_ledger_1",
+          "href": "/media/solvra-ledger-ficha-tecnica.pdf",
+          "meta": "Documentação",
+          "size": "PDF · 2 páginas",
+          "label": "Ficha técnica (PDF)"
+        },
+        {
+          "id": "dl_ledger_2",
+          "href": "/media/solvra-ledger-notas-de-versao.txt",
+          "meta": "Versão",
+          "size": "TXT",
+          "label": "Notas de versão 1.8.3"
+        }
+      ],
+      "video_url": "",
+      "blocks": [
+        {
+          "id": "blk_ledger_1",
+          "body": "Series documentais assinadas, retenção legal e conciliação assistida reduzem o trabalho manual e o risco fiscal.\n\nA equipa financeira acompanha indicadores de cobrança, tesouraria e inventário no mesmo painel.",
+          "type": "text",
+          "title": "Fecho mais rápido, menos erros"
+        },
+        {
+          "id": "blk_ledger_2",
+          "type": "features",
+          "items": [
+            {
+              "text": "Séries, assinatura digital e arquivo legal.",
+              "title": "Faturação certificada"
+            },
+            {
+              "text": "Fluxo de caixa e previsões por conta.",
+              "title": "Tesouraria"
+            },
+            {
+              "text": "Importação de extratos e matching automático.",
+              "title": "Conciliação bancária"
+            },
+            {
+              "text": "Saldos de clientes e fornecedores em tempo real.",
+              "title": "Contas correntes"
+            },
+            {
+              "text": "Existências, custos e movimentos por armazém.",
+              "title": "Inventário"
+            },
+            {
+              "text": "Mapas mensais prontos para direção e auditores.",
+              "title": "Relatórios de gestão"
+            }
+          ],
+          "title": "Módulos incluídos"
+        }
+      ],
+      "created_at": "2026-12-03T20:44:54.265Z",
+      "updated_at": "2026-12-03T20:44:54.265Z",
+      "search": "'auditor':23 'automát':47 'bancár':15 'certific':13 'complet':24 'concili':14 'conform':6 'cont':41 'control':37 'corrent':42 'cálcul':32 'document':12 'emissã':10 'fatur':3,38 'financ':48 'financeir':33 'folh':30 'gestã':19 'ledg':2,27 'lug':9 'map':17 'recib':40 'reconcili':46 'sequencial':39 'sistem':36 'solvr':1,26 'substitu':28 'tesour':4,44 'trilh':21"
+    },
+    {
+      "id": "app_solvra-access",
+      "slug": "solvra-access",
+      "name": "Solvra Access",
+      "tagline": "Tecnologia inclusiva, sem barreiras",
+      "category": "Acessibilidade",
+      "summary": "Auditoria e correção de acessibilidade digital, com leitura assistida e relatórios alinhados às WCAG 2.2.",
+      "description": "O Solvra Access avalia sites e aplicações, aponta barreiras concretas e acompanha a correção. Inclui ferramentas de leitura assistida para pessoas com baixa visão, dislexia ou limitações motoras.",
+      "version": "2.0.0",
+      "platforms": [
+        "Web",
+        "Chrome",
+        "Edge",
+        "Firefox"
+      ],
+      "cover": "/media/capa-solvra-access.svg",
+      "icon": "/media/icone-access.svg",
+      "accent": "#00A651",
+      "featured": false,
+      "published": true,
+      "tags": [
+        "WCAG",
+        "Inclusão",
+        "Leitura assistida"
+      ],
+      "gallery": [
+        {
+          "src": "/media/access-leitura.svg",
+          "caption": "Modo de leitura assistida"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "dl_access_1",
+          "href": "/media/solvra-access-ficha-tecnica.pdf",
+          "meta": "Documentação",
+          "size": "PDF · 2 páginas",
+          "label": "Ficha técnica (PDF)"
+        },
+        {
+          "id": "dl_access_2",
+          "href": "/media/solvra-access-notas-de-versao.txt",
+          "meta": "Versão",
+          "size": "TXT",
+          "label": "Notas de versão 2.0.0"
+        }
+      ],
+      "video_url": "",
+      "blocks": [
+        {
+          "id": "blk_access_1",
+          "body": "A plataforma combina análise automática com revisão manual, porque nenhuma ferramenta deteta tudo. Cada barreira recebe prioridade, responsável e prazo.\n\nNo final, a organização recebe um relatório pronto para auditoria e um plano de correção por fases.",
+          "type": "text",
+          "title": "Acessibilidade medida, não assumida"
+        },
+        {
+          "id": "blk_access_2",
+          "type": "features",
+          "items": [
+            {
+              "text": "Níveis A e AA, com evidências por critério.",
+              "title": "Auditoria WCAG 2.2"
+            },
+            {
+              "text": "Voz, contraste e tipografia ajustáveis.",
+              "title": "Leitura assistida"
+            },
+            {
+              "text": "Verificação de foco e atalhos.",
+              "title": "Navegação por teclado"
+            },
+            {
+              "text": "Transcrição e sincronização de vídeo.",
+              "title": "Legendas automáticas"
+            },
+            {
+              "text": "Tarefas priorizadas por impacto.",
+              "title": "Planos de correção"
+            },
+            {
+              "text": "Exportação em PDF e CSV.",
+              "title": "Relatórios auditáveis"
+            }
+          ],
+          "title": "Funcionalidades"
+        }
+      ],
+      "created_at": "2026-12-03T20:44:54.265Z",
+      "updated_at": "2026-12-03T20:44:54.265Z",
+      "search": "'2.2':21 'access':2,24 'acessibil':11,50 'acompanh':33 'alinh':18 'aplic':28 'apont':29 'assist':15,40 'auditor':7 'aval':25 'baix':44 'barreir':6,30 'concret':31 'correçã':9,35 'digital':12 'dislex':46 'ferrament':37 'inclu':36 'inclus':4 'leitur':14,39 'limit':48 'motor':49 'pesso':42 'relatóri':17 'sit':26 'solvr':1,23 'tecnolog':3 'visã':45 'wcag':20"
+    },
+    {
+      "id": "app_solvra-pulse",
+      "slug": "solvra-pulse",
+      "name": "Solvra Pulse",
+      "tagline": "Inteligência operacional para decidir em tempo real",
+      "category": "Inovação",
+      "summary": "Plataforma que liga sistemas dispersos, automatiza processos e transforma indicadores em decisões — sem projetos de integração intermináveis.",
+      "description": "O Solvra Pulse reúne dados de ERP, CRM, sensores e folhas de cálculo numa única camada analítica. As equipas ganham painéis em tempo real, automações sem código e alertas que chegam antes do problema.",
+      "version": "2.4.1",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Web"
+      ],
+      "cover": "/media/capa-solvra-pulse.svg",
+      "icon": "/media/icone-pulse.svg",
+      "accent": "#0C57B8",
+      "featured": true,
+      "published": true,
+      "tags": [
+        "Dados",
+        "Automação",
+        "Analítica"
+      ],
+      "gallery": [
+        {
+          "src": "/media/pulse-dashboard.svg",
+          "caption": "Painel operacional com indicadores em tempo real"
+        },
+        {
+          "src": "/media/pulse-fluxos.svg",
+          "caption": "Construtor de fluxos de automação"
+        }
+      ],
+      "downloads": [
+        {
+          "id": "dl_pulse_1",
+          "href": "/media/solvra-pulse-ficha-tecnica.pdf",
+          "meta": "Documentação",
+          "size": "PDF · 2 páginas",
+          "label": "Ficha técnica (PDF)"
+        },
+        {
+          "id": "dl_pulse_2",
+          "href": "/media/solvra-pulse-notas-de-versao.txt",
+          "meta": "Versão",
+          "size": "TXT",
+          "label": "Notas de versão 2.4.1"
+        }
+      ],
+      "video_url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "blocks": [
+        {
+          "id": "blk_pulse_1",
+          "body": "Ligamos as fontes que já existem na sua operação e devolvemos indicadores consistentes. Sem duplicar informação, sem folhas de cálculo paralelas e sem esperar pelo fecho do mês.\n\nA configuração inicial é feita com a equipa SOLVRA em duas semanas. A partir daí, cada área cria os seus próprios painéis com controlo de acessos.",
+          "type": "text",
+          "title": "Uma camada de dados, todas as equipas"
+        },
+        {
+          "id": "blk_pulse_2",
+          "type": "features",
+          "items": [
+            {
+              "text": "ERP, CRM, bases de dados, APIs e ficheiros.",
+              "title": "Conectores prontos"
+            },
+            {
+              "text": "Regras, aprovações e notificações num editor visual.",
+              "title": "Automação sem código"
+            },
+            {
+              "text": "Desvios detetados antes de afetarem a operação.",
+              "title": "Alertas inteligentes"
+            },
+            {
+              "text": "Cada equipa vê apenas o que lhe compete.",
+              "title": "Acessos por perfil"
+            },
+            {
+              "text": "Integração com portais, aplicações e BI externo.",
+              "title": "API aberta"
+            },
+            {
+              "text": "Histórico de alterações e exportação para auditoria.",
+              "title": "Auditoria completa"
+            }
+          ],
+          "title": "Capacidades principais"
+        },
+        {
+          "id": "blk_pulse_3",
+          "type": "gallery",
+          "title": "Em operação",
+          "images": [
+            {
+              "src": "/media/pulse-dashboard.svg",
+              "caption": "Painel operacional"
+            },
+            {
+              "src": "/media/pulse-fluxos.svg",
+              "caption": "Fluxos de automação"
+            }
+          ]
+        },
+        {
+          "id": "blk_pulse_4",
+          "body": "A equipa SOLVRA acompanha a instalação, a migração de dados e a formação das equipas. O serviço inclui revisões trimestrais de desempenho e atualizações incluídas durante a licença.",
+          "type": "text",
+          "title": "Implementação acompanhada"
+        }
+      ],
+      "created_at": "2026-12-03T20:44:54.265Z",
+      "updated_at": "2026-12-09T17:59:59.373Z",
+      "search": "'alert':55 'analít':43 'antes':58 'autom':51 'automatiz':15 'cam':42 'cheg':57 'crm':34 'cálcul':39 'códig':53 'dad':31 'decid':6 'decisõ':21 'dispers':14 'equip':45 'erp':33 'folh':37 'ganh':46 'indic':19 'inov':61 'integr':25 'inteligent':3 'intermin':26 'lig':12 'operacional':4 'pain':47 'plataform':10 'problem':60 'process':16 'projet':23 'puls':2,29 'real':9,50 'reún':30 'sensor':35 'sistem':13 'solvr':1,28 'temp':8,49 'transform':18 'únic':41"
+    }
+  ],
+  "news": [
+    {
+      "id": "news_pulse",
+      "slug": "solvra-apresenta-plataforma-de-inovacao",
+      "title": "SOLVRA apresenta plataforma de inovação para operações em tempo real",
+      "excerpt": "O Solvra Pulse chega ao mercado angolano para ligar dados dispersos e dar às equipas de gestão indicadores atualizados ao minuto.",
+      "body": "A SOLVRA apresentou o Solvra Pulse, plataforma que integra dados de ERP, CRM, sensores e folhas de cálculo numa única camada analítica.\n\nA solução foi desenvolvida a pensar em organizações com sistemas heterogéneos, onde a informação chega tarde e em formatos diferentes a cada departamento.\n\n“O objetivo é simples: decidir com informação atualizada, sem esperar pelo fecho do mês”, explica a equipa de produto. A implementação inicial decorre em duas semanas e inclui formação das equipas.\n\nO Solvra Pulse está disponível para Windows, macOS, Linux e web, com licenciamento anual e suporte em Luanda.",
+      "category": "Produtos",
+      "image": "/media/noticia-plataforma.svg",
+      "author": "Equipa SOLVRA",
+      "published": true,
+      "date": "2026-11-29T20:44:54.269Z",
+      "created_at": "2026-11-29T20:44:54.269Z",
+      "updated_at": "2026-11-29T20:44:54.269Z",
+      "search": "'analít':53 'angolan':17 'anual':121 'apresent':2,34 'atualiz':29,84 'cad':75 'cam':52 'cheg':14,68 'crm':44 'cálcul':49 'dad':20,41 'dar':23 'decid':81 'decorr':99 'depart':76 'desenvolv':57 'diferent':73 'dispers':21 'dispon':112 'duas':101 'equip':25,93,107 'erp':43 'esper':86 'explic':91 'fech':88 'folh':47 'format':72 'formaçã':105 'gestã':27 'heterogén':64 'implement':97 'inclu':104 'indic':28 'inform':67,83 'inicial':98 'inov':5 'integr':40 'licenc':120 'lig':19 'linux':116 'luand':125 'mac':115 'merc':16 'minut':31 'mês':90 'objet':78 'onde':65 'oper':7 'organiz':61 'pens':59 'plataform':3,38 'produt':95,126 'puls':13,37,110 'real':10 'seman':102 'sensor':45 'simpl':80 'sistem':63 'soluçã':55 'solvr':1,12,33,36,109 'suport':123 'tard':69 'temp':9 'web':118 'windows':114 'é':79 'únic':51"
+    },
+    {
+      "id": "news_soc",
+      "slug": "novo-centro-de-operacoes-de-ciberseguranca-em-luanda",
+      "title": "Novo centro de operações de cibersegurança reforça resposta a incidentes",
+      "excerpt": "A equipa do Solvra Shield passa a acompanhar alertas em permanência, com triagem de incidentes críticos em quinze minutos.",
+      "body": "A SOLVRA reforçou a capacidade do seu centro de operações de segurança, com analistas dedicados à monitorização de clientes empresariais.\n\nO serviço cobre endpoints, servidores, redes, correio eletrónico e identidades, com integração às principais plataformas de produtividade e firewalls de mercado.\n\nOs clientes recebem relatórios mensais de postura de segurança e um plano de resposta documentado, revisto a cada trimestre.",
+      "category": "Empresa",
+      "image": "/media/noticia-soc-luanda.svg",
+      "author": "Equipa SOLVRA",
+      "published": true,
+      "date": "2026-11-21T20:44:54.269Z",
+      "created_at": "2026-11-21T20:44:54.269Z",
+      "updated_at": "2026-11-21T20:44:54.269Z",
+      "search": "'acompanh':18 'alert':19 'anal':43 'cad':88 'capac':34 'centr':2,37 'ciberseguranc':6 'client':48,72 'cobr':52 'correi':56 'crític':26 'dedic':44 'document':85 'eletrón':57 'empres':90 'empresari':49 'endpoints':53 'equip':12 'firewalls':68 'ident':59 'incident':10,25 'integr':61 'mens':75 'merc':70 'minut':29 'monitoriz':46 'nov':1 'oper':4,39 'pass':16 'permanent':21 'plan':82 'plataform':64 'postur':77 'princip':63 'produt':66 'quinz':28 'receb':73 'red':55 'reforc':7,32 'relatóri':74 'respost':8,84 'revist':86 'seguranc':41,79 'servic':51 'servidor':54 'shield':15 'solvr':14,31 'triag':23 'trimestr':89"
+    },
+    {
+      "id": "news_access",
+      "slug": "solvra-access-distinguida-em-inclusao-digital",
+      "title": "Solvra Access distinguida pelo contributo para a inclusão digital",
+      "excerpt": "A ferramenta de acessibilidade da SOLVRA foi reconhecida pela abordagem prática à correção de barreiras digitais.",
+      "body": "O Solvra Access recebeu uma menção pelo trabalho desenvolvido com organizações públicas e privadas na correção de barreiras de acessibilidade.\n\nA plataforma combina auditoria automática, revisão manual e ferramentas de leitura assistida, com relatórios alinhados às WCAG 2.2.\n\n“Acessibilidade não é um projeto pontual, é uma prática contínua”, sublinha a equipa responsável.",
+      "category": "Acessibilidade",
+      "image": "/media/noticia-inclusao.svg",
+      "author": "Equipa SOLVRA",
+      "published": true,
+      "date": "2026-11-12T20:44:54.269Z",
+      "created_at": "2026-11-12T20:44:54.269Z",
+      "updated_at": "2026-11-12T20:44:54.269Z",
+      "search": "'2.2':63 'abordag':19 'access':2,28 'acessibil':13,45,64,78 'alinh':60 'assist':57 'auditor':49 'automát':50 'barreir':24,43 'combin':48 'contribut':5 'contínu':73 'correçã':22,41 'desenvolv':34 'digit':25 'digital':9 'distingu':3 'equip':76 'ferrament':11,54 'inclusã':8 'leitur':56 'manual':52 'mençã':31 'organiz':36 'plataform':47 'pontual':69 'priv':39 'projet':68 'prátic':20,72 'públic':37 'receb':29 'reconhec':17 'relatóri':59 'respons':77 'revisã':51 'solvr':1,15,27 'sublinh':74 'trabalh':33 'wcag':62 'é':66,70"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal_operacoes-em-tempo-real_carrossel_1",
+      "title": "Operações em tempo real",
+      "caption": "Solvra Pulse — dados consolidados ao minuto",
+      "src": "/media/capa-solvra-pulse.svg",
+      "placement": "carrossel",
+      "published": true,
+      "position": 1,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_ciberseguranca-gerida_carrossel_2",
+      "title": "Cibersegurança gerida",
+      "caption": "Solvra Shield — monitorização e resposta",
+      "src": "/media/capa-solvra-shield.svg",
+      "placement": "carrossel",
+      "published": true,
+      "position": 2,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_financas-e-tesouraria_carrossel_3",
+      "title": "Finanças e tesouraria",
+      "caption": "Solvra Ledger — faturação sob controlo",
+      "src": "/media/capa-solvra-ledger.svg",
+      "placement": "carrossel",
+      "published": true,
+      "position": 3,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_acessibilidade-digital_carrossel_4",
+      "title": "Acessibilidade digital",
+      "caption": "Solvra Access — barreiras removidas",
+      "src": "/media/capa-solvra-access.svg",
+      "placement": "carrossel",
+      "published": true,
+      "position": 4,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_dashboard-pulse_rodape_1",
+      "title": "Dashboard Pulse",
+      "caption": "Indicadores consolidados",
+      "src": "/media/pulse-dashboard.svg",
+      "placement": "rodape",
+      "published": true,
+      "position": 1,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_centro-de-operacoes_rodape_2",
+      "title": "Centro de operações",
+      "caption": "Alertas e triagem",
+      "src": "/media/shield-soc.svg",
+      "placement": "rodape",
+      "published": true,
+      "position": 2,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_tesouraria_rodape_3",
+      "title": "Tesouraria",
+      "caption": "Conciliação bancária",
+      "src": "/media/ledger-tesouraria.svg",
+      "placement": "rodape",
+      "published": true,
+      "position": 3,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_leitura-assistida_rodape_4",
+      "title": "Leitura assistida",
+      "caption": "Acessibilidade na prática",
+      "src": "/media/access-leitura.svg",
+      "placement": "rodape",
+      "published": true,
+      "position": 4,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_fluxos-automatizados_galeria_1",
+      "title": "Fluxos automatizados",
+      "caption": "Automação sem código",
+      "src": "/media/pulse-fluxos.svg",
+      "placement": "galeria",
+      "published": true,
+      "position": 1,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_centro-de-operacoes_galeria_2",
+      "title": "Centro de operações",
+      "caption": "Sala de monitorização",
+      "src": "/media/shield-soc.svg",
+      "placement": "galeria",
+      "published": true,
+      "position": 2,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_tesouraria_galeria_3",
+      "title": "Tesouraria",
+      "caption": "Mapas de gestão",
+      "src": "/media/ledger-tesouraria.svg",
+      "placement": "galeria",
+      "published": true,
+      "position": 3,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_leitura-assistida_galeria_4",
+      "title": "Leitura assistida",
+      "caption": "Interface acessível",
+      "src": "/media/access-leitura.svg",
+      "placement": "galeria",
+      "published": true,
+      "position": 4,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_mascote-inovacao_mascote_1",
+      "title": "Mascote Inovação",
+      "caption": "O guia da equipa de inovação",
+      "src": "/media/mascote-inovacao.svg",
+      "placement": "mascote",
+      "published": true,
+      "position": 1,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_mascote-protecao_mascote_2",
+      "title": "Mascote Proteção",
+      "caption": "Vigia a operação 24/7",
+      "src": "/media/mascote-protecao.svg",
+      "placement": "mascote",
+      "published": true,
+      "position": 2,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_mascote-financa_mascote_3",
+      "title": "Mascote Finança",
+      "caption": "Acompanha os números",
+      "src": "/media/mascote-financa.svg",
+      "placement": "mascote",
+      "published": true,
+      "position": 3,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    },
+    {
+      "id": "gal_mascote-acessibilidade_mascote_4",
+      "title": "Mascote Acessibilidade",
+      "caption": "Abre portas a todas as pessoas",
+      "src": "/media/mascote-acessibilidade.svg",
+      "placement": "mascote",
+      "published": true,
+      "position": 4,
+      "created_at": "2026-12-03T20:44:54.269Z"
+    }
+  ]
+}
