@@ -5,6 +5,9 @@ import JsonLd from "@/components/JsonLd";
 import { publicApps, readDb, siteSettings } from "@/lib/db";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
+// Sem isto o rodapé (galeria gerida no painel) ficava fixo desde o build.
+export const revalidate = 300;
+
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const db = await readDb();
   const apps = (await publicApps()).map(({ slug, name, tagline, category }) => ({ slug, name, tagline, category }));

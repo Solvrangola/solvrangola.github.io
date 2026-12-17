@@ -52,11 +52,23 @@ export default async function GalleryPage() {
               ))}
             </div>
           ) : (
-            <p className="hint">Ainda não existem imagens publicadas.</p>
+            <div className="empty-state">
+              <p>
+                <strong>A galeria está a ser preparada.</strong> Estamos a reunir registos de
+                produto, operações e equipa. As imagens aparecem aqui à medida que a equipa as
+                publica no painel de gestão.
+              </p>
+              <p>
+                <Link href="/contactos" className="link-arrow">
+                  Pedir material à equipa
+                </Link>
+              </p>
+            </div>
           )}
         </div>
       </section>
 
+      {images.length > 0 && (
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="gallery-cta">
@@ -75,6 +87,7 @@ export default async function GalleryPage() {
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }

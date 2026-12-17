@@ -2,7 +2,7 @@ import fs from "node:fs";
 import fsp from "node:fs/promises";
 import path from "node:path";
 import { Readable } from "node:stream";
-import { ensureDemoAssets, uploadDir } from "@/lib/db";
+import { uploadDir } from "@/lib/db";
 import { storagePublicUrl, supabaseStorageEnabled } from "@/lib/supabase";
 
 const TYPES: Record<string, string> = {
@@ -72,11 +72,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ path
         stat = bundledStat;
       }
     }
-  }
-
-  if (!stat?.isFile()) {
-    ensureDemoAssets();
-    stat = await statOrNull(target);
   }
 
   if (!stat?.isFile()) {
