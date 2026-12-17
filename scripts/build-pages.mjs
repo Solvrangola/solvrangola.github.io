@@ -7,6 +7,8 @@ import { dirname, join } from "node:path";
 
 const ORIGIN = (process.env.SITE_ORIGIN || "https://solvra-site.vercel.app").replace(/\/+$/, "");
 const OUT = "pages-dist";
+const SELF_CANONICAL = process.env.PAGES_SELF_CANONICAL === "1";
+const PAGES_BASE = (process.env.PAGES_BASE_URL || "").replace(/\/+$/, "");
 const SKIP = new Set(["/sorteio", "/pesquisa"]);
 
 function absolute(html) {
@@ -20,6 +22,11 @@ function stripScripts(html) {
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
     .replace(/<link[^>]+as="script"[^>]*>/gi, "")
     .replace(/<link[^>]+rel="preload"[^>]+\.js[^>]*>/gi, "");
+}
+
+function canonicalFor(path) {
+  if (SELF_CANONICAL && PAGES_BASE) return `${PAGES_BASE}${path === "/" ? "/" : path}`;
+  return `${ORIGIN}${path === "/" ? "" : path}`;
 }
 
 function withCanonical(html, url) {
@@ -51,7 +58,7 @@ async function main() {
       continue;
     }
 
-    const html = withCanonical(absolute(stripScripts(await response.text())), url);
+    const html = withCanonical(absolute(stripScripts(await response.text())), canonicalFor(path));
     const file = path === "/" ? join(OUT, "index.html") : join(OUT, path.replace(/\/$/, ""), "index.html");
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, html);
@@ -59,7 +66,7 @@ async function main() {
   }
 
   const home = await fetch(`${ORIGIN}/`);
-  const notFound = withCanonical(absolute(stripScripts(await home.text())), `${ORIGIN}/`);
+  const notFound = withCanonical(absolute(stripScripts(await home.text())), canonicalFor("/"));
   await writeFile(join(OUT, "404.html"), notFound);
 
   await writeFile(
@@ -68,7 +75,7 @@ async function main() {
   );
 
   await writeFile(join(OUT, ".nojekyll"), "");
-  console.log(`${ok} páginas espelhadas de ${ORIGIN}`);
+  console.log(`${ok} páginas espelhadas de ${ORIGIN} (canonical: ${SELF_CANONICAL && PAGES_BASE ? PAGES_BASE : ORIGIN})`);
 }
 
 main().catch((error) => {
