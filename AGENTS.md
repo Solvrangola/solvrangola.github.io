@@ -231,5 +231,5 @@ Gerar de novo com `zipfile` incluindo `src`, `supabase`, `scripts`, `public` (se
 ## Publicação
 
 - Produção: Vercel `solvra-site` → https://solvra-angola.vercel.app
-- Espelho estático: GitHub `Djim-dog/solvra-site` → https://djim-dog.github.io/solvra-site/
+- Espelho estático: GitHub `solvra-central/solvra-site` → https://solvra-central.github.io/solvra-site/
   (workflow `pages.yml`, canónico aponta para a Vercel; `PAGES_SELF_CANONICAL=1` inverte).
