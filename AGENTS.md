@@ -210,3 +210,20 @@ Gerar de novo com `zipfile` incluindo `src`, `supabase`, `scripts`, `public` (se
   o sorteio continua acessível pelo rodapé, pelo menu móvel e pela própria página.
 - Estilos em `globals.css` (`ent-hero`, `ent-card`, `ent-notes`, `ent-cta`); entrada na pesquisa
   (`pagina-entretenimento`) e no `sitemap.ts`.
+
+## SEO
+
+- `src/lib/seo.ts` gera JSON-LD (Organization, WebSite, SoftwareApplication, NewsArticle,
+  CreativeWork, BreadcrumbList, ItemList, FAQPage); `src/components/JsonLd.tsx` injeta-o.
+- Cada página tem `alternates.canonical` próprio. Não definir `alternates` no layout raiz nem
+  `openGraph` numa página sem repetir `images` — Next substitui o objeto e perde o og:image.
+- `src/app/opengraph-image.tsx` gera a imagem social 1200×630; `/pesquisa` é `noindex` e fica
+  fora do `sitemap.ts`.
+- `SITE_URL` está definida na Vercel (`https://solvra-site.vercel.app`); `src/lib/site.ts` cai
+  para `VERCEL_PROJECT_PRODUCTION_URL` e depois para o domínio Vercel.
+- `scripts/indexnow.mjs` submete o sitemap ao IndexNow; a chave vive em `public/<chave>.txt`.
+- `scripts/build-pages.mjs` gera `pages-dist/` (espelho estático, canónico para o domínio
+  principal) usado pelo workflow `.github/workflows/pages.yml`.
+- Deploy: `/workspace/.deploy/prod.sh` (fora do repositório). Move `.env.local`,
+  `data/config.json` e `.git` para fora antes de publicar — sem isso a Vercel rejeita o deploy
+  por o autor do commit não pertencer à equipa.

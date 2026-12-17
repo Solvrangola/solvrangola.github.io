@@ -23,7 +23,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/galeria",
     "/noticias",
     "/contactos",
-    "/pesquisa",
   ];
 
   const [apps, news, projects] = await Promise.all([publicApps(), publicNews(), publicProjects()]);

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IconDownload, IconFile, IconMail, IconPlay } from "@/components/Icons";
 import { publicApps } from "@/lib/db";
+import JsonLd from "@/components/JsonLd";
 import { SUPORTE_FAQ } from "@/lib/suporte-faq";
+import { faqJsonLd } from "@/lib/seo";
 
 export const revalidate = 300;
 
@@ -24,6 +26,7 @@ export default async function SupportPage() {
 
   return (
     <>
+      <JsonLd data={faqJsonLd(SUPORTE_FAQ)} />
       <section className="page-hero">
         <div className="container">
           <nav className="breadcrumb" aria-label="Trilha de navegação">
