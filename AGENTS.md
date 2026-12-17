@@ -227,3 +227,9 @@ Gerar de novo com `zipfile` incluindo `src`, `supabase`, `scripts`, `public` (se
 - Deploy: `/workspace/.deploy/prod.sh` (fora do repositório). Move `.env.local`,
   `data/config.json` e `.git` para fora antes de publicar — sem isso a Vercel rejeita o deploy
   por o autor do commit não pertencer à equipa.
+
+## Publicação
+
+- Produção: Vercel `solvra-site` → https://solvra-site.vercel.app
+- Espelho estático: GitHub `Djim-dog/solvra-site` → https://djim-dog.github.io/solvra-site/
+  (workflow `pages.yml`, canónico aponta para a Vercel; `PAGES_SELF_CANONICAL=1` inverte).
