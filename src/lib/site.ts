@@ -1,4 +1,4 @@
-const FALLBACK = "https://solvra-site.vercel.app";
+const FALLBACK = "https://solvra-angola.vercel.app";
 
 export function siteUrl() {
   const configured =

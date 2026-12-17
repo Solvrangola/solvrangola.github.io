@@ -147,7 +147,7 @@ Quando o contentor é reiniciado, o processo do Next morre e o link público dev
 
 ## Produção (Vercel)
 
-- Projeto `solvra-site`, equipa `adexpress-projects`; produção em **https://solvra-site.vercel.app**.
+- Projeto `solvra-site`, equipa `adexpress-projects`; produção em **https://solvra-angola.vercel.app**.
 - Variáveis na Vercel (produção): `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
   `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_UID`, `SESSION_SECRET`. Sem elas o site cai em modo demo.
 - A base guarda caminhos `/media/...`; quando o ficheiro não existe no servidor a rota `/media`
@@ -219,7 +219,7 @@ Gerar de novo com `zipfile` incluindo `src`, `supabase`, `scripts`, `public` (se
   `openGraph` numa página sem repetir `images` — Next substitui o objeto e perde o og:image.
 - `src/app/opengraph-image.tsx` gera a imagem social 1200×630; `/pesquisa` é `noindex` e fica
   fora do `sitemap.ts`.
-- `SITE_URL` está definida na Vercel (`https://solvra-site.vercel.app`); `src/lib/site.ts` cai
+- `SITE_URL` está definida na Vercel (`https://solvra-angola.vercel.app`); `src/lib/site.ts` cai
   para `VERCEL_PROJECT_PRODUCTION_URL` e depois para o domínio Vercel.
 - `scripts/indexnow.mjs` submete o sitemap ao IndexNow; a chave vive em `public/<chave>.txt`.
 - `scripts/build-pages.mjs` gera `pages-dist/` (espelho estático, canónico para o domínio
@@ -230,6 +230,6 @@ Gerar de novo com `zipfile` incluindo `src`, `supabase`, `scripts`, `public` (se
 
 ## Publicação
 
-- Produção: Vercel `solvra-site` → https://solvra-site.vercel.app
+- Produção: Vercel `solvra-site` → https://solvra-angola.vercel.app
 - Espelho estático: GitHub `Djim-dog/solvra-site` → https://djim-dog.github.io/solvra-site/
   (workflow `pages.yml`, canónico aponta para a Vercel; `PAGES_SELF_CANONICAL=1` inverte).

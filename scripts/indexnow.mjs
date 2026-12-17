@@ -2,7 +2,7 @@
 // Notifica o IndexNow (Bing, Yandex, Seznam) das páginas publicadas.
 import { readFileSync, readdirSync } from "node:fs";
 
-const ORIGIN = (process.env.SITE_ORIGIN || "https://solvra-site.vercel.app").replace(/\/+$/, "");
+const ORIGIN = (process.env.SITE_ORIGIN || "https://solvra-angola.vercel.app").replace(/\/+$/, "");
 const keyFile = readdirSync("public").find((name) => /^[a-f0-9]{32}\.txt$/.test(name));
 if (!keyFile) throw new Error("falta a chave IndexNow em public/");
 

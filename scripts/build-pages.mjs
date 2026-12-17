@@ -5,7 +5,7 @@
 import { mkdir, writeFile, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-const ORIGIN = (process.env.SITE_ORIGIN || "https://solvra-site.vercel.app").replace(/\/+$/, "");
+const ORIGIN = (process.env.SITE_ORIGIN || "https://solvra-angola.vercel.app").replace(/\/+$/, "");
 const OUT = "pages-dist";
 const SELF_CANONICAL = process.env.PAGES_SELF_CANONICAL === "1";
 const PAGES_BASE = (process.env.PAGES_BASE_URL || "").replace(/\/+$/, "");
