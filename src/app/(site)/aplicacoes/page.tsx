@@ -79,7 +79,10 @@ export default async function AppsPage({
             </div>
           ) : (
             <div className="empty-state">
-              <p>Ainda não existem aplicações publicadas nesta área.</p>
+              <p>
+                O catálogo de aplicações está em preparação. Entretanto, podemos desenvolver a
+                solução de que a sua operação precisa.
+              </p>
               <p>
                 <Link href="/contactos" className="link-arrow">
                   Falar com a equipa

@@ -8,6 +8,25 @@ import { findNewsBySlug, publicNews } from "@/lib/db";
 import { breadcrumbJsonLd, newsArticleJsonLd } from "@/lib/seo";
 import { formatDate } from "@/lib/format";
 
+const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
+
+function inline(text: string) {
+  const parts: React.ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(LINK)) {
+    const at = match.index ?? 0;
+    if (at > last) parts.push(text.slice(last, at));
+    parts.push(
+      <Link key={at} href={match[2]}>
+        {match[1]}
+      </Link>,
+    );
+    last = at + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts.length ? parts : text;
+}
+
 export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -86,9 +105,21 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
               <span>{item.category}</span>
               <span>{item.author}</span>
             </div>
-            {item.body.split(/\n{2,}/).map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
+            {item.body.split(/\n{2,}/).map((block, index) => {
+              const text = block.trim();
+              if (text.startsWith("### ")) return <h3 key={index}>{text.slice(4)}</h3>;
+              if (text.startsWith("## ")) return <h2 key={index}>{text.slice(3)}</h2>;
+              if (text.startsWith("- ")) {
+                return (
+                  <ul key={index}>
+                    {text.split(/\n/).map((li, i) => (
+                      <li key={i}>{inline(li.replace(/^-\s*/, ""))}</li>
+                    ))}
+                  </ul>
+                );
+              }
+              return <p key={index}>{inline(text)}</p>;
+            })}
             <p style={{ marginTop: 36 }}>
               <Link href="/noticias" className="link-arrow">
                 Voltar às notícias

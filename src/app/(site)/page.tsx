@@ -112,33 +112,31 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section section-alt">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">Aplicações</span>
-              <h2>Software pronto a instalar</h2>
-              <p>
-                Aplicações desenvolvidas pela SOLVRA para operações reais. Cada aplicação tem página
-                própria, com documentação, imagens e ficheiros para descarregar.
-              </p>
+      {apps.length ? (
+        <section className="section section-alt">
+          <div className="container">
+            <div className="section-head">
+              <div>
+                <span className="eyebrow">Aplicações</span>
+                <h2>Software pronto a instalar</h2>
+                <p>
+                  Aplicações desenvolvidas pela SOLVRA para operações reais. Cada aplicação tem página
+                  própria, com documentação, imagens e ficheiros para descarregar.
+                </p>
+              </div>
+              <Link href="/aplicacoes" className="link-arrow">
+                Ver todas as aplicações
+              </Link>
             </div>
-            <Link href="/aplicacoes" className="link-arrow">
-              Ver todas as aplicações
-            </Link>
-          </div>
 
-          {apps.length ? (
             <div className="app-grid">
               {apps.slice(0, 3).map((app) => (
                 <AppCard key={app.id} app={app} />
               ))}
             </div>
-          ) : (
-            <p className="empty-state">Ainda não existem aplicações publicadas.</p>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : null}
 
       <section className="section">
         <div className="container">
