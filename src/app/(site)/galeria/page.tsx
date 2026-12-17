@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/galeria" },
   title: "Galeria",
   description:
-    "Galeria de imagens da SOLVRA: produtos, operações e registos publicados pela equipa.",
+    "Galeria da SOLVRA: produtos, operações em campo, equipa e registos publicados pela empresa, em Angola e nos projetos internacionais.",
 };
 
 export default async function GalleryPage() {

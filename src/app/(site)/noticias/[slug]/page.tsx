@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clampTitle } from "@/lib/seo";
 import Link from "next/link";
 import CommentsSection from "@/components/CommentsSection";
 import { notFound } from "next/navigation";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const item = await findNewsBySlug(slug);
   if (!item) return { title: "Notícia não encontrada" };
   return {
-    title: item.title,
+    title: { absolute: clampTitle(item.title) },
     description: item.excerpt,
     alternates: { canonical: `/noticias/${item.slug}` },
     openGraph: {

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | SOLVRA",
   },
   description:
-    "SOLVRA — Comércio e Prestação de Serviços, Lda. Desenvolvimento tecnológico, cibersegurança, soluções financeiras e acessibilidade digital para organizações em Angola.",
+    "SOLVRA — Comércio e Prestação de Serviços, Lda. Desenvolvimento tecnológico, cibersegurança, finanças e acessibilidade digital para organizações em Angola.",
   metadataBase: new URL(siteUrl()),
   applicationName: "SOLVRA",
   authors: [{ name: "SOLVRA — Comércio e Prestação de Serviços, Lda", url: siteUrl() }],

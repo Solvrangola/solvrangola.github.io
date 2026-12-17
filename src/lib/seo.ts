@@ -163,3 +163,10 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
     })),
   };
 }
+
+export function clampTitle(text: string, max = 60) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).trimEnd()}…`;
+}

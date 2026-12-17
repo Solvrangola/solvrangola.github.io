@@ -10,7 +10,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   alternates: { canonical: "/noticias" },
   title: "Notícias",
-  description: "Notícias, produtos e novidades da SOLVRA — Comércio e Prestação de Serviços, Lda.",
+  description: "Notícias da SOLVRA — lançamentos de produtos, projetos entregues, cibersegurança e transformação digital em Angola.",
 };
 
 export default async function NewsIndexPage() {

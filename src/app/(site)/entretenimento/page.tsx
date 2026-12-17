@@ -5,7 +5,7 @@ import { IconArrowRight } from "@/components/Icons";
 export const metadata: Metadata = {
   title: "Entretenimento — jogos e experiências SOLVRA",
   description:
-    "Os jogos da SOLVRA reunidos num só lugar: A Lei da Vida, o jogo narrativo, e a Roleta SOLVRA, com uma volta gratuita por dia. Sem conta, sem instalação e sem pagamento.",
+    "Os jogos da SOLVRA num só lugar: A Lei da Vida, o jogo narrativo, e a Roleta SOLVRA com uma volta gratuita por dia. Sem conta e sem instalação.",
   alternates: { canonical: "/entretenimento" },
 };
 
