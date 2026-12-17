@@ -2,7 +2,7 @@
 // Espelha as páginas públicas do site para HTML estático (GitHub Pages).
 // O conteúdo continua canónico no domínio principal; cada página aponta para lá.
 
-import { mkdir, writeFile, rm } from "node:fs/promises";
+import { copyFile, mkdir, readdir, writeFile, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 const ORIGIN = (process.env.SITE_ORIGIN || "https://solvra-angola.vercel.app").replace(/\/+$/, "");
@@ -73,6 +73,12 @@ async function main() {
     join(OUT, "robots.txt"),
     `User-Agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`,
   );
+
+  for (const name of await readdir("public")) {
+    if (/^(google|yandex|BingSiteAuth)[\w-]*\.(html|txt)$/.test(name)) {
+      await copyFile(join("public", name), join(OUT, name));
+    }
+  }
 
   await writeFile(join(OUT, ".nojekyll"), "");
   console.log(`${ok} páginas espelhadas de ${ORIGIN} (canonical: ${SELF_CANONICAL && PAGES_BASE ? PAGES_BASE : ORIGIN})`);
