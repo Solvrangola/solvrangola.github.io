@@ -10,6 +10,7 @@ const OUT = "pages-dist";
 const SELF_CANONICAL = process.env.PAGES_SELF_CANONICAL === "1";
 const PAGES_BASE = (process.env.PAGES_BASE_URL || "").replace(/\/+$/, "");
 const SKIP = new Set(["/sorteio", "/pesquisa"]);
+const SELF_LINKS = process.env.PAGES_SELF_LINKS === "1";
 
 function absolute(html) {
   return html
@@ -22,6 +23,22 @@ function stripScripts(html) {
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
     .replace(/<link[^>]+as="script"[^>]*>/gi, "")
     .replace(/<link[^>]+rel="preload"[^>]+\.js[^>]*>/gi, "");
+}
+
+// Mantém a navegação dentro do espelho (GitHub Pages) sem tocar nos ativos,
+// que continuam servidos pela origem para garantir o mesmo aspeto.
+function rewriteLinks(html, routes) {
+  if (!SELF_LINKS || !PAGES_BASE) return html;
+  const known = new Set(routes.map((route) => route.replace(/\/$/, "") || "/"));
+  return html.replace(/href="([^"]*)"/g, (match, href) => {
+    if (!href.startsWith(`${ORIGIN}/`) && href !== ORIGIN) return match;
+    const rest = href.slice(ORIGIN.length);
+    const [pathPart] = rest.split(/[?#]/);
+    const tail = rest.slice(pathPart.length);
+    const key = pathPart.replace(/\/$/, "") || "/";
+    if (!known.has(key)) return match;
+    return `href="${PAGES_BASE}${key === "/" ? "/" : key}${tail}"`;
+  });
 }
 
 function canonicalFor(path) {
@@ -58,7 +75,8 @@ async function main() {
       continue;
     }
 
-    const html = withCanonical(absolute(stripScripts(await response.text())), canonicalFor(path));
+    const body = rewriteLinks(absolute(stripScripts(await response.text())), list);
+    const html = withCanonical(body, canonicalFor(path));
     const file = path === "/" ? join(OUT, "index.html") : join(OUT, path.replace(/\/$/, ""), "index.html");
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, html);
