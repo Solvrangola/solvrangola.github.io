@@ -24,9 +24,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Determinar endereço público do Pages
+        id: base
+        run: |
+          owner="${{ github.repository_owner }}"
+          repo="${{ github.event.repository.name }}"
+          if [ "$repo" = "$owner.github.io" ]; then
+            echo "url=https://$owner.github.io/" >> "$GITHUB_OUTPUT"
+          else
+            echo "url=https://$owner.github.io/$repo/" >> "$GITHUB_OUTPUT"
+          fi
       - name: Gerar HTML estático a partir do site em produção
         env:
-          PAGES_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          PAGES_BASE_URL: ${{ steps.base.outputs.url }}
           PAGES_SELF_LINKS: "1"
         run: node scripts/build-pages.mjs
       - uses: actions/configure-pages@v5
