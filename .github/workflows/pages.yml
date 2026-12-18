@@ -27,8 +27,8 @@ jobs:
       - name: Determinar endereço público do Pages
         id: base
         run: |
-          owner="${{ github.repository_owner }}"
-          repo="${{ github.event.repository.name }}"
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          repo=$(echo "${{ github.event.repository.name }}" | tr '[:upper:]' '[:lower:]')
           if [ "$repo" = "$owner.github.io" ]; then
             echo "url=https://$owner.github.io/" >> "$GITHUB_OUTPUT"
           else
