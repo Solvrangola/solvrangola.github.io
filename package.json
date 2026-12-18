@@ -9,7 +9,8 @@
     "lint": "next lint",
     "db:migrate": "node scripts/migrate.mjs",
     "db:seed": "node scripts/seed.mjs",
-    "db:demo": "node scripts/demo.mjs"
+    "db:demo": "node scripts/demo.mjs",
+    "security:check": "node scripts/security-check.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
