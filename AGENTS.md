@@ -230,9 +230,18 @@ Gerar de novo com `zipfile` incluindo `src`, `supabase`, `scripts`, `public` (se
 
 ## Publicação
 
-- Produção: Vercel `solvra-site` → https://solvra-angola.vercel.app
-- Espelho estático: GitHub `solvra-central/solvra-site` → https://solvra-central.github.io/solvra-site/
-  (workflow `pages.yml`, canónico aponta para a Vercel; `PAGES_SELF_CANONICAL=1` inverte).
+- Produção: Vercel `solvra-angola` (equipa `adexpress-projects`) → https://solvra-angola.vercel.app
+- Repositório: GitHub `Solvrangola/solvrangola.github.io` (branch `main`).
+- Espelho estático: https://solvrangola.github.io/ (workflow `pages.yml`; sem admin nem API).
+
+## Conteúdo
+
+- Só entra conteúdo real. Não existe gerador de projetos fictícios (removido em `2d5c0f7`).
+  Projetos e aplicações nascem em branco no admin e são preenchidos à mão.
+- `ProjectRecord.document` / `documentLabel` (migração `0007_project_download.sql`) definem o
+  botão de download na página `/projetos/[slug]`.
+- A home mostra os projetos publicados em carrossel (`src/components/ProjectsCarousel.tsx`);
+  sem projetos publicados a secção desaparece.
 
 ## Segurança
 
