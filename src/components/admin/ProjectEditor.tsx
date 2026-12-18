@@ -198,6 +198,49 @@ export default function ProjectEditor({ project }: { project: ProjectRecord }) {
             <img src={draft.cover} alt="" style={{ width: "100%", marginTop: 12, border: "1px solid #e1e6ef" }} />
           )}
         </div>
+
+        <div className="admin-card">
+          <h2>Documento para download</h2>
+          <p>Ficha técnica, dossier ou pacote que o visitante descarrega na página do projeto.</p>
+          <label className="admin-label">
+            <span>Nome do botão</span>
+            <input
+              value={draft.documentLabel}
+              onChange={(event) => set("documentLabel", event.target.value)}
+              placeholder="Descarregar ficha técnica (PDF)"
+            />
+          </label>
+          <label className="admin-label">
+            <span>URL do documento</span>
+            <input
+              value={draft.document}
+              onChange={(event) => set("document", event.target.value)}
+              placeholder="/media/ficha-tecnica.pdf"
+            />
+          </label>
+          <div className="upload-drop">
+            <input
+              type="file"
+              accept=".pdf,.zip,.doc,.docx,.xls,.xlsx"
+              onChange={async (event) => {
+                const file = event.target.files?.[0];
+                if (file) {
+                  const url = await upload(file);
+                  if (url) set("document", url);
+                }
+                event.target.value = "";
+              }}
+            />
+            <div>{busy ? "A carregar…" : "Carregar documento"}</div>
+          </div>
+          {draft.document && (
+            <p style={{ marginTop: 12 }}>
+              <a href={draft.document} target="_blank" rel="noreferrer">
+                Abrir documento atual
+              </a>
+            </p>
+          )}
+        </div>
       </div>
 
       <div className="admin-card">

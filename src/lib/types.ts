@@ -62,6 +62,8 @@ export type ProjectRecord = {
   services: string[];
   gallery: MediaRef[];
   url: string;
+  document: string;
+  documentLabel: string;
   published: boolean;
   featured: boolean;
   createdAt: string;

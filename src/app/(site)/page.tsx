@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AppCard from "@/components/AppCard";
 import PartnerForm from "@/components/PartnerForm";
-import ProjectCard from "@/components/ProjectCard";
+import ProjectsCarousel from "@/components/ProjectsCarousel";
 import NewsCard from "@/components/NewsCard";
 import { IconArrowRight, IconCheck, IconDownload, PILLARS } from "@/components/Icons";
 import { publicApps, publicNews, publicProjects, readDb, siteSettings } from "@/lib/db";
@@ -139,15 +139,15 @@ export default async function HomePage() {
       ) : null}
 
       {projects.length ? (
-        <section className="section">
+        <section className="section" id="projetos-parceiros">
           <div className="container">
             <div className="section-head">
               <div>
-                <span className="eyebrow">Projetos concluídos</span>
-                <h2>Entregas reais, de pessoas e empresas parceiras</h2>
+                <span className="eyebrow">Projetos de parceiros</span>
+                <h2>O que construímos com quem trabalha connosco</h2>
                 <p>
-                  Plataformas, portais e lojas que já estão a funcionar. Cada projeto tem página
-                  própria com o problema, a solução e os resultados.
+                  Cada projeto abre a sua própria página, com o problema, a solução, os resultados e
+                  os documentos para descarregar.
                 </p>
               </div>
               <Link href="/projetos" className="link-arrow">
@@ -155,11 +155,7 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <div className="app-grid">
-              {projects.slice(0, 3).map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
+            <ProjectsCarousel projects={projects} />
           </div>
         </section>
       ) : null}

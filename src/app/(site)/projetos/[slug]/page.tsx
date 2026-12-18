@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { IconArrowRight, IconCheck } from "@/components/Icons";
+import { IconArrowRight, IconCheck, IconDownload } from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
 import { findProjectBySlug, publicProjects } from "@/lib/db";
 import { breadcrumbJsonLd, projectJsonLd } from "@/lib/seo";
@@ -73,6 +73,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <Link href="/contactos" className="btn btn-primary">
                 Quero um projeto assim
               </Link>
+              {project.document && (
+                <a href={project.document} className="btn btn-outline" download>
+                  <IconDownload width={15} height={15} /> {project.documentLabel || "Descarregar documento"}
+                </a>
+              )}
               {project.url && (
                 <a href={project.url} className="btn btn-outline" target="_blank" rel="noreferrer noopener">
                   Visitar o projeto <IconArrowRight width={15} height={15} />

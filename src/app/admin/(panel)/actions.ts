@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { generateProjectCover, newId, readDb, slugify, updateDb } from "@/lib/db";
-import { buildProjectDraft } from "@/lib/project-template";
 import type { AppRecord, ProjectRecord } from "@/lib/types";
 
 function refresh() {
@@ -216,6 +215,8 @@ export async function createProject(formData: FormData) {
     services: [],
     gallery: [],
     url: "",
+    document: "",
+    documentLabel: "",
     published: false,
     featured: false,
     createdAt: now,
@@ -227,25 +228,4 @@ export async function createProject(formData: FormData) {
   });
   refresh();
   redirect(`/admin/projetos/${project.id}`);
-}
-
-export async function generateProject(formData: FormData) {
-  await requireAdmin();
-  const client = String(formData.get("client") || "").trim();
-  if (!client) redirect("/admin/projetos?erro=cliente");
-
-  const draft = buildProjectDraft({
-    client,
-    sector: String(formData.get("sector") || "").trim(),
-    clientType: String(formData.get("clientType") || "Empresa"),
-    year: String(formData.get("year") || ""),
-  });
-
-  draft.slug = await uniqueProjectSlug(draft.slug);
-
-  await updateDb((db) => {
-    db.projects.unshift(draft);
-  });
-  refresh();
-  redirect(`/admin/projetos/${draft.id}`);
 }

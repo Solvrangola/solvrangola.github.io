@@ -169,6 +169,8 @@ export function sanitizeProject(payload: unknown, current: ProjectRecord): Proje
     services: list(data.services).map((entry) => str(entry, 120)).filter(Boolean).slice(0, 12),
     gallery: list(data.gallery).map(media).filter((image) => image.src).slice(0, 30),
     url: safeUrl(data.url, 900),
+    document: safeUrl(data.document, 900),
+    documentLabel: str(data.documentLabel, 60),
     published: bool(data.published),
     featured: bool(data.featured),
     updatedAt: new Date().toISOString(),
