@@ -88,6 +88,10 @@ export default function CompanyForm({ initial }: Props) {
               <input value={form.phone} onChange={(event) => set("phone", event.target.value)} placeholder="+244 ..." />
             </label>
           </div>
+          <p className="hint two">
+            Estes endereços são publicados no site, nos formulários e nos dados estruturados. Use
+            caixas de correio que recebam mensagens.
+          </p>
           <div className="two">
             <label className="admin-label">
               Email geral

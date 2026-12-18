@@ -3,11 +3,11 @@ export type Ajuda = { q: string; a: string };
 export const SUPORTE_FAQ: Ajuda[] = [
   {
     q: "Como obtenho as credenciais de acesso a uma aplicação?",
-    a: "As credenciais são emitidas pela equipa SOLVRA durante a instalação. Se perdeu o acesso, contacte suporte@solvra.co.ao indicando a organização e o utilizador.",
+    a: "As credenciais são emitidas pela equipa SOLVRA durante a instalação. Se perdeu o acesso, escreva para o email de suporte indicado na página de contactos, mencionando a organização e o utilizador.",
   },
   {
     q: "Qual é o horário de suporte?",
-    a: "O suporte técnico funciona em dias úteis, das 08h00 às 18h00 (GMT+1). Clientes com contrato de proteção gerida têm acompanhamento permanente.",
+    a: "O horário de atendimento está publicado na página de contactos. Clientes com contrato de proteção gerida têm acompanhamento permanente.",
   },
   {
     q: "As atualizações estão incluídas?",

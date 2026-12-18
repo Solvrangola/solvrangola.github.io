@@ -11,8 +11,8 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
         </p>
         <h1 style={{ fontSize: 32, margin: "10px 0 12px" }}>Não foi possível carregar esta página</h1>
         <p style={{ color: "#4b5565", marginBottom: 24 }}>
-          Ocorreu uma falha temporária. Tente novamente; se persistir, contacte-nos em
-          geral@solvra.co.ao.
+          Ocorreu uma falha temporária. Tente novamente; se persistir, contacte-nos pela página de
+          contactos.
         </p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <button
