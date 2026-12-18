@@ -233,3 +233,17 @@ Gerar de novo com `zipfile` incluindo `src`, `supabase`, `scripts`, `public` (se
 - Produção: Vercel `solvra-site` → https://solvra-angola.vercel.app
 - Espelho estático: GitHub `solvra-central/solvra-site` → https://solvra-central.github.io/solvra-site/
   (workflow `pages.yml`, canónico aponta para a Vercel; `PAGES_SELF_CANONICAL=1` inverte).
+
+## Segurança
+
+- Escrita na base de dados só pelo servidor: `anon`/`authenticated` têm apenas SELECT
+  (ver `supabase/migrations/0006_security.sql`). Nunca conceder INSERT/UPDATE/DELETE a `anon`.
+- Eventos suspeitos em `public.security_events`, escritos por `src/lib/security-log.ts`
+  (rotas) e `src/lib/security-beacon.ts` (middleware, via REST para não arrastar `pg`).
+  Visíveis em `/admin/seguranca`.
+- CSRF: `src/middleware.ts` valida a origem em todos os pedidos de escrita a `/api/*`;
+  cada rota repete a verificação com `rejectForeignOrigin` (assíncrona, para o registo persistir).
+- Segredos: só em variáveis de ambiente (`sensitive`, apenas produção). Nunca em
+  `NEXT_PUBLIC_*`, nunca no bundle cliente, nunca em `data/config.json` versionado.
+- CSP em `next.config.ts`: `script-src` mantém `'unsafe-inline'` (bootstrap do Next);
+  `frame-src` limitado a YouTube-nocookie e Vimeo.
