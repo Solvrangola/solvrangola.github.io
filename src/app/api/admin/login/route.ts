@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { authenticate, createToken, sessionCookie } from "@/lib/auth";
 import { rejectForeignOrigin } from "@/lib/api";
 import { clientIp, enforce, reset } from "@/lib/ratelimit";
+import { logSecurity } from "@/lib/security-log";
 
 const WINDOW = 10 * 60 * 1000;
 const PER_IP = 8;
@@ -9,7 +10,7 @@ const PER_ACCOUNT = 10;
 const GLOBAL = 120;
 
 export async function POST(request: Request) {
-  const foreign = rejectForeignOrigin(request);
+  const foreign = await rejectForeignOrigin(request);
   if (foreign) return foreign;
 
   const ip = clientIp(request);
@@ -34,6 +35,7 @@ export async function POST(request: Request) {
   const global = await enforce("login:*", GLOBAL, WINDOW);
 
   if (!perIp.allowed || !perAccount.allowed || !global.allowed) {
+    await logSecurity("login_blocked", request, email.toLowerCase());
     const retry = Math.max(perIp.retryAfter, perAccount.retryAfter, global.retryAfter, 60);
     return NextResponse.json(
       { error: "Demasiadas tentativas. Tente novamente dentro de alguns minutos." },
@@ -43,6 +45,7 @@ export async function POST(request: Request) {
 
   const result = await authenticate(email, password);
   if (!result.ok) {
+    await logSecurity("login_failed", request, email.toLowerCase());
     return NextResponse.json({ error: result.error }, { status: 401 });
   }
 

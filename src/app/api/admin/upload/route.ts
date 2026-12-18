@@ -5,6 +5,8 @@ import { NextResponse } from "next/server";
 import { currentAdmin } from "@/lib/auth";
 import { rejectForeignOrigin } from "@/lib/api";
 import { contentTypeFor, slugify, uploadDir } from "@/lib/db";
+import { clientIp, enforce } from "@/lib/ratelimit";
+import { logSecurity } from "@/lib/security-log";
 import { supabaseStorageEnabled, uploadToStorage } from "@/lib/supabase";
 
 const ALLOWED = new Set([
@@ -77,11 +79,20 @@ function sizeLabel(bytes: number) {
 }
 
 export async function POST(request: Request) {
-  const foreign = rejectForeignOrigin(request);
+  const foreign = await rejectForeignOrigin(request);
   if (foreign) return foreign;
 
   const admin = await currentAdmin();
   if (!admin) return NextResponse.json({ error: "Sessão expirada." }, { status: 401 });
+
+  const quota = await enforce(`upload:ip:${clientIp(request)}`, 40, 60 * 60 * 1000);
+  if (!quota.allowed) {
+    await logSecurity("upload_blocked", request, admin.email);
+    return NextResponse.json(
+      { error: "Demasiados carregamentos nesta hora. Tente mais tarde." },
+      { status: 429, headers: { "Retry-After": String(quota.retryAfter) } },
+    );
+  }
 
   const declared = Number(request.headers.get("content-length") || 0);
   if (declared > MAX_BYTES + 1024 * 1024) {

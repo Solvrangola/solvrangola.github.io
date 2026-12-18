@@ -7,7 +7,8 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "media-src 'self' https: blob:",
   "font-src 'self' data:",
-  "frame-src https:",
+  "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
+  "upgrade-insecure-requests",
   "connect-src 'self' https://*.supabase.co",
   "form-action 'self'",
   "base-uri 'self'",
@@ -21,6 +22,7 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 

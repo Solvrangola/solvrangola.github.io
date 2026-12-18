@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { logSecurity } from "@/lib/security-log";
 import { trackEvent } from "@/lib/analytics";
 import { rejectForeignOrigin } from "@/lib/api";
 import { newId, updateDb } from "@/lib/db";
@@ -7,11 +8,12 @@ import { clientIp, enforce } from "@/lib/ratelimit";
 const KINDS = ["Parceiro", "Fornecedor", "Revendedor", "Instituição", "Outro"];
 
 export async function POST(request: Request) {
-  const foreign = rejectForeignOrigin(request);
+  const foreign = await rejectForeignOrigin(request);
   if (foreign) return foreign;
 
   const limited = await enforce(`parceria:${clientIp(request)}`, 5, 10 * 60 * 1000);
   if (!limited.allowed) {
+    await logSecurity("rate_limited", request);
     return NextResponse.json(
       { error: "Demasiados pedidos. Tente novamente mais tarde." },
       { status: 429, headers: { "Retry-After": String(limited.retryAfter || 60) } },

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { logSecurity } from "./security-log";
 
 export function sameOrigin(request: Request) {
   const origin = request.headers.get("origin");
@@ -12,8 +13,9 @@ export function sameOrigin(request: Request) {
   }
 }
 
-export function rejectForeignOrigin(request: Request) {
+export async function rejectForeignOrigin(request: Request) {
   if (sameOrigin(request)) return null;
+  await logSecurity("csrf_blocked", request, request.headers.get("origin") || "origem ausente");
   return NextResponse.json({ error: "Pedido recusado." }, { status: 403 });
 }
 

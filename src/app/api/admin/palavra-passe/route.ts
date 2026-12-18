@@ -10,7 +10,7 @@ import { supabaseAuthConfigured } from "@/lib/supabase-auth";
 const WINDOW = 10 * 60 * 1000;
 
 export async function POST(request: Request) {
-  const foreign = rejectForeignOrigin(request);
+  const foreign = await rejectForeignOrigin(request);
   if (foreign) return foreign;
 
   const limit = await enforce(`reset:ip:${clientIp(request)}`, 8, WINDOW);

@@ -1,8 +1,9 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextRequest, type NextFetchEvent } from "next/server";
+import { beacon } from "@/lib/security-beacon";
 
 const SAFE = new Set(["GET", "HEAD", "OPTIONS"]);
 
-export function middleware(request: NextRequest) {
+export function middleware(request: NextRequest, event: NextFetchEvent) {
   if (SAFE.has(request.method)) return NextResponse.next();
 
   const origin = request.headers.get("origin");
@@ -14,6 +15,7 @@ export function middleware(request: NextRequest) {
   } catch {
     // origem inválida: cai no bloqueio abaixo
   }
+  event.waitUntil(beacon("csrf_blocked", origin, request));
   return NextResponse.json({ error: "Pedido recusado." }, { status: 403 });
 }
 

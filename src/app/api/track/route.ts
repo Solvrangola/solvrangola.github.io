@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
+import { logSecurity } from "@/lib/security-log";
 import { trackEvent, type EventType } from "@/lib/analytics";
 import { clientIp, enforce } from "@/lib/ratelimit";
 
@@ -15,7 +16,10 @@ function deviceFor(userAgent: string) {
 
 export async function POST(request: Request) {
   const limited = await enforce(`track:${clientIp(request)}`, 300, 60_000);
-  if (!limited.allowed) return new NextResponse(null, { status: 429 });
+  if (!limited.allowed) {
+    void logSecurity("rate_limited", request);
+    return new NextResponse(null, { status: 429 });
+  }
 
   let payload: Record<string, unknown> = {};
   try {

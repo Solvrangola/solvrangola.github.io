@@ -1,14 +1,16 @@
 import { NextResponse } from "next/server";
+import { logSecurity } from "@/lib/security-log";
 import { createComment } from "@/lib/analytics";
 import { rejectForeignOrigin } from "@/lib/api";
 import { clientIp, enforce } from "@/lib/ratelimit";
 
 export async function POST(request: Request) {
-  const foreign = rejectForeignOrigin(request);
+  const foreign = await rejectForeignOrigin(request);
   if (foreign) return foreign;
 
   const limited = await enforce(`comments:${clientIp(request)}`, 5, 10 * 60 * 1000);
   if (!limited.allowed) {
+    await logSecurity("rate_limited", request);
     return NextResponse.json(
       { error: "Demasiados comentários seguidos. Tente novamente mais tarde." },
       { status: 429, headers: { "Retry-After": String(limited.retryAfter || 60) } },
